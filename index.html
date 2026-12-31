@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus for options trading</title>
+<meta name="claude:search" content="An interactive training course on applying calculus to options trading, in ten modules plus a formula sheet, starting with what options are. Each module pairs a lesson on Greeks, Taylor expansion, Itô's lemma, the Black-Scholes PDE, numerical methods or risk-neutral densities with a live lab and a short quiz. Navy and gold branded course page with charts, sliders and saved progress; a quant finance curriculum or derivatives training workbook.">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Options Calculus">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1524);--ink:light-dark(#17213a,#e7ebf2);--mut:light-dark(#5a6478,#9aa6ba);--navy:#1B2A4A;--gold:light-dark(#94703c,#cfa86f);--panel:light-dark(#f6f4ef,#152037);--line:light-dark(#dfe2e8,#2a3752);--c2:light-dark(#3a6a9a,#82acd8);--neg:light-dark(#b23a2e,#e58374);--pos:light-dark(#2f7a55,#6cc79a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h3{font-size:19px;margin:34px 0 8px;line-height:1.3}
+p,li{max-width:70ch}
+a{color:var(--gold)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.katex{font-size:1.08em}.eq{overflow-x:auto;padding:6px 0;margin:10px 0}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-v="overview">
+
+<style>
+header{background:#1B2A4A;color:#f3f1ec;padding:22px max(5vw,16px) 26px}
+.hd{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 40px;align-items:center}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:#d2b27e;margin:0 0 14px}
+header h1{font-size:clamp(36px,5vw,54px);color:#fff}
+.sub{color:#c9d1df;margin:14px 0 18px;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;color:#d2b27e;font-size:15px;margin:0 0 18px}
+.facts b{color:#fff;font-size:22px;font-family:"Cormorant Garamond",Georgia,serif;margin-right:4px}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:#c9d1df}
+.bar{flex:1;max-width:280px;height:8px;background:#2c3d63;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#B08D57;transition:width .4s}
+.hfig svg{width:100%;height:300px;display:block}
+.hfig text{fill:#b8c2d4;font-size:12px}.hfig .gr{stroke:#2e4068}.hfig .ax{stroke:#51638a}
+.hfig figcaption{font-size:13.5px;color:#aeb8ca;margin-top:4px}
+body:not([data-v=overview]) .hfig,body:not([data-v=overview]) .sub,body:not([data-v=overview]) .facts{display:none}
+body:not([data-v=overview]) .hd{grid-template-columns:1fr}
+body:not([data-v=overview]) header h1{font-size:clamp(28px,3.4vw,36px)}
+@media(max-width:820px){.hd{grid-template-columns:1fr}.hfig svg{height:230px}}
+</style>
+<header>
+ <div class="hd">
+  <div>
+   <p class="brand">Braintrust Capital® · Education</p>
+   <h1>Calculus for options trading</h1>
+   <p class="sub">A ten-module course that starts with what an option is and goes on through partial derivatives to delta-hedged P&amp;L, Itô’s lemma, implied-volatility solvers and the market’s own probability distribution. Every module has a working lab.</p>
+   <p class="facts"><span><b>10</b>modules</span><span><b>10</b>live labs</span><span><b>~5½</b>hours</span><span><b>32</b>check questions</span></p>
+   <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 of 10 modules complete</span></div>
+  </div>
+  <figure class="hfig" style="margin:0">
+   <svg id="g-hero" role="img" aria-label="Call option value against stock price at several maturities, converging to the kinked payoff, with delta drawn as a tangent line"></svg>
+   <figcaption>A call’s value before expiry is a smooth curve over the kinked payoff. Its slope is delta and its curvature is gamma.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding:28px max(5vw,16px) 60px}
+aside nav{position:sticky;top:16px;display:flex;flex-direction:column;gap:2px}
+aside a{display:flex;gap:10px;align-items:baseline;padding:9px 10px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.35}
+aside a:hover{background:var(--panel)}
+aside a[aria-current]{background:var(--navy);color:#fff}
+aside a[aria-current] .n{color:#d2b27e}
+aside .n{flex:none;width:22px;color:var(--mut);font-variant-numeric:tabular-nums}
+aside .st{margin-left:auto;color:var(--pos);font-weight:700}
+aside a[aria-current] .st{color:#9be0bb}
+@media(max-width:960px){.wrap{grid-template-columns:1fr;gap:16px;padding-top:0}aside{margin:0 calc(-1*max(5vw,16px));border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}aside nav{flex-direction:row;overflow-x:auto;padding:8px max(5vw,16px);position:static}aside a{flex:none;white-space:nowrap}aside .t{max-width:none}}
+</style>
+<div class="wrap">
+<aside>
+ <nav id="nav" aria-label="Course modules">
+  <a href="#overview" data-id="overview"><span class="n">·</span><span class="t">Overview</span></a>
+  <a href="#m0" data-id="m0"><span class="n">0</span><span class="t">What options are</span><span class="st"></span></a>
+  <a href="#m1" data-id="m1"><span class="n">1</span><span class="t">The option as a function</span><span class="st"></span></a>
+  <a href="#m2" data-id="m2"><span class="n">2</span><span class="t">First derivatives</span><span class="st"></span></a>
+  <a href="#m3" data-id="m3"><span class="n">3</span><span class="t">Gamma and convexity</span><span class="st"></span></a>
+  <a href="#m4" data-id="m4"><span class="n">4</span><span class="t">Taylor and P&amp;L attribution</span><span class="st"></span></a>
+  <a href="#m5" data-id="m5"><span class="n">5</span><span class="t">Itô’s lemma</span><span class="st"></span></a>
+  <a href="#m6" data-id="m6"><span class="n">6</span><span class="t">Black–Scholes PDE and gamma scalping</span><span class="st"></span></a>
+  <a href="#m7" data-id="m7"><span class="n">7</span><span class="t">Numerical methods</span><span class="st"></span></a>
+  <a href="#m8" data-id="m8"><span class="n">8</span><span class="t">The market’s distribution</span><span class="st"></span></a>
+  <a href="#m9" data-id="m9"><span class="n">9</span><span class="t">Capstone: calculus to trades</span><span class="st"></span></a>
+  <a href="#ref" data-id="ref"><span class="n">∑</span><span class="t">Formula sheet</span></a>
+ </nav>
+</aside>
+
+<style>
+main{max-width:860px}
+.mod h2{font-size:clamp(32px,4vw,44px);margin:8px 0 12px}
+.kick{color:var(--mut);font-size:14px;margin:18px 0 0}
+.lede{font-size:18.5px;color:var(--ink);margin:0 0 18px}
+.obj{background:var(--panel);border-radius:8px;padding:14px 20px;margin:20px 0}
+.obj h3{margin:4px 0 4px;font-size:16px}.obj ul{margin:4px 0;padding-left:20px}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:18px 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mut);font-size:14px}
+.take{background:var(--navy);color:#eef1f6;border-radius:10px;padding:18px 24px;margin:34px 0 10px}
+.take h3{margin:2px 0 6px;color:#d2b27e;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px}
+.take ul{margin:0;padding-left:20px}.take li{margin:4px 0}
+.take .katex{color:#fff}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink)}
+.pn a:hover{border-color:var(--gold)}
+.pn a.nx{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:auto}
+</style>
+<main id="main">
+
+<!-- ============ OVERVIEW ============ -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--gold)}
+.card .cn{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--gold);line-height:1}
+.card b{display:block;margin:6px 0 4px;line-height:1.3}
+.card span{font-size:14px;color:var(--mut)}
+.card .ok{color:var(--pos);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0;padding:0;list-style:none}
+.steps li{background:var(--panel);border-radius:8px;padding:12px 14px;font-size:15px}
+.steps b{display:block;color:var(--gold);font-size:15px}
+</style>
+<section class="mod" data-id="overview">
+ <p class="kick">Course overview</p>
+ <h2>Every options risk number is a derivative</h2>
+ <p class="lede">Desks quote option risk as Greeks, and every Greek is a partial derivative of a pricing function. This course teaches the calculus behind those numbers so you can hedge them, explain your P&amp;L and spot when the market misprices them.</p>
+
+ <h3>Who it is for</h3>
+ <p>It's for advisors, portfolio managers, analysts and motivated newcomers who want to understand how option prices and risks actually work. No options experience is assumed, because module 0 explains what options are from the ground up. For the math, you need single-variable derivatives and the chain rule. Partial derivatives, Taylor series and stochastic calculus are taught as the course goes.</p>
+
+ <h3>How each module works</h3>
+ <ol class="steps">
+  <li><b>Concept</b>The derivative, written out and read in trading terms.</li>
+  <li><b>Lab</b>A live model: move the inputs and watch the calculus work.</li>
+  <li><b>Check</b>Three questions with explanations. Answer all three correctly to complete the module.</li>
+  <li><b>Desk takeaways</b>What to carry into risk reports and trade construction.</li>
+ </ol>
+
+ <h3>The modules</h3>
+ <div class="cards" id="cards"></div>
+ <p class="note">Progress is saved in this browser only. The labs use Black–Scholes with no dividends unless a lab says otherwise. That keeps the calculus visible, but real books need dividend yields, early exercise and a volatility surface, all of which the later modules discuss.</p>
+ <nav class="pn"><a class="nx" href="#m0">Start with module 0 →</a></nav>
+</section>
+
+<!-- ============ M0 ============ -->
+<style>
+.lab{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;background:var(--panel);border-radius:12px;padding:18px;margin:22px 0}
+.lab h4{grid-column:1/-1;margin:0;font-size:17px}
+.lab h4 span{font-weight:400;color:var(--mut);font-size:14.5px;margin-left:6px}
+.ctls{display:flex;flex-direction:column;gap:14px}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+.ctl span{display:flex;justify-content:space-between;gap:8px}
+.ctl b{font-variant-numeric:tabular-nums;color:var(--gold)}
+input[type=range]{width:100%;height:32px;accent-color:#B08D57}
+select,input[type=number]{height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px;width:100%}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--navy);color:#fff;cursor:pointer;font-weight:500}
+:root[data-theme=dark] .btn{background:#B08D57;color:#13192a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#B08D57;color:#13192a}}
+.fig svg{width:100%;height:300px;display:block}
+.fig svg text{fill:var(--mut);font-size:12px}
+.fig .gr{stroke:var(--line)}.fig .ax{stroke:var(--mut)}.fig .vm{stroke:var(--mut);stroke-dasharray:3 4}
+.fig .lb{font-weight:700;font-size:12.5px}
+.ro{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px 14px;margin:12px 0 0}
+.ro div{border-top:1px solid var(--line);padding-top:6px}
+.ro dt{font-size:13px;color:var(--mut)}.ro dd{margin:0;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.ro dd small{font-size:13px;font-weight:400;color:var(--mut)}
+.warn{color:var(--neg);font-size:14.5px;margin:8px 0 0}
+@media(max-width:700px){.lab{grid-template-columns:1fr;padding:14px}.fig svg{height:250px}}
+</style>
+<style>
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}
+.pay div{border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.pay b{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;color:var(--gold);display:block;line-height:1.1;margin-bottom:4px}
+.pay p{margin:6px 0;font-size:15.5px}
+.ex{background:var(--panel);border-radius:10px;padding:14px 20px;margin:16px 0}
+.ex ol{margin:6px 0;padding-left:20px}.ex li{margin:4px 0}
+</style>
+<section class="mod" data-id="m0" hidden>
+ <p class="kick">Module 0 · start here · about 25 minutes</p>
+ <h2>What options are</h2>
+ <p class="lede">An option is a contract that gives its buyer the <strong>right, but not the obligation</strong>, to buy or sell a stock at a set price before a set date. The buyer pays for that right up front, and the seller keeps the payment in return for taking on the obligation.</p>
+ <div class="obj"><h3>You will be able to</h3><ul><li>Explain calls and puts, and who holds the right and who holds the obligation.</li><li>Use the core vocabulary: underlying, strike, expiration, premium, contract.</li><li>Work out profit, loss and break-even at expiration for a basic position.</li></ul></div>
+
+ <h3>Two kinds of option</h3>
+ <div class="pay">
+  <div><b>Call</b><p>The right to <strong>buy</strong> the stock at the strike price.</p><p>A buyer profits if the stock rises well above the strike.</p></div>
+  <div><b>Put</b><p>The right to <strong>sell</strong> the stock at the strike price.</p><p>A buyer profits if the stock falls well below the strike. Puts work like insurance on a stock you own.</p></div>
+ </div>
+ <p>Every option has two sides. The <strong>buyer</strong> (the holder) pays the premium and gets the right. The <strong>seller</strong> (the writer) receives the premium and must deliver if the buyer exercises. The buyer’s gain is the seller’s loss, and the reverse.</p>
+
+ <h3>The vocabulary</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+  <tbody>
+   <tr><td>Underlying</td><td>The asset the option is on</td><td>XYZ stock, trading at $100</td></tr>
+   <tr><td>Strike price</td><td>The price at which the buyer can buy (call) or sell (put)</td><td>$105</td></tr>
+   <tr><td>Expiration</td><td>The last day the right can be used</td><td>Three months from today</td></tr>
+   <tr><td>Premium</td><td>The price of the option, quoted per share</td><td>$3.00</td></tr>
+   <tr><td>Contract</td><td>The unit traded. A US equity option covers 100 shares</td><td>$3.00 × 100 = $300 per contract</td></tr>
+  </tbody></table></div>
+
+ <h3>A worked example</h3>
+ <div class="ex">
+  <p style="margin:0 0 4px">XYZ trades at $100. You buy one 3-month call with a $105 strike for $3.00, which costs $300.</p>
+  <ol>
+   <li><strong>XYZ ends at $115.</strong> You can buy at $105 shares worth $115: $10 a share, or $1,000. Subtract the $300 premium for a <strong>$700 profit</strong>.</li>
+   <li><strong>XYZ ends at $100.</strong> Buying at $105 makes no sense, so the call expires worthless. You <strong>lose the $300</strong>, and you can't lose more than that.</li>
+   <li><strong>Break-even</strong> is strike plus premium: $105 + $3 = <strong>$108</strong>.</li>
+  </ol>
+  <p style="margin:4px 0 0">The seller of that call has the mirror image. They keep the $300 if XYZ stays below $105, and they lose $700 if it ends at $115. Their loss keeps growing the higher the stock goes.</p>
+ </div>
+
+ <h3>In, at or out of the money</h3>
+ <p>Whether an option is in or out of the money depends on where the stock is relative to the strike:</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th></th><th>Call</th><th>Put</th></tr></thead>
+  <tbody>
+   <tr><td>In the money</td><td>Stock above strike</td><td>Stock below strike</td></tr>
+   <tr><td>At the money</td><td>Stock at or near strike</td><td>Stock at or near strike</td></tr>
+   <tr><td>Out of the money</td><td>Stock below strike</td><td>Stock above strike</td></tr>
+  </tbody></table></div>
+ <p>An option’s premium has two parts. <strong>Intrinsic value</strong> is what it would be worth if exercised right now: the amount by which it is in the money, or zero. <strong>Time value</strong> is everything above that, and it is what the buyer pays for the chance the stock moves further before expiration. Time value shrinks to zero at expiration.</p>
+
+ <h3>Exercise, assignment and styles</h3>
+ <ul>
+  <li><strong>Exercise:</strong> the buyer uses the right. Most buyers sell the option back in the market instead, which captures its time value as well.</li>
+  <li><strong>Assignment:</strong> a seller is chosen to fulfil an exercise. For a call they deliver shares, and for a put they buy shares.</li>
+  <li><strong>American style</strong> options can be exercised on any day up to expiration. This includes most US single-stock options.</li>
+  <li><strong>European style</strong> options can be exercised only at expiration. Many index options are European and settle in cash. The pricing formulas in this course are for European options.</li>
+ </ul>
+
+ <h3>Why investors use options</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Purpose</th><th>Common strategy</th><th>The trade-off</th></tr></thead>
+  <tbody>
+   <tr><td>Protect a position</td><td>Buy a put on stock you own (protective put)</td><td>The premium is a cost, like an insurance payment</td></tr>
+   <tr><td>Earn income</td><td>Sell a call on stock you own (covered call)</td><td>Gains above the strike go to the call buyer</td></tr>
+   <tr><td>Express a view with defined risk</td><td>Buy a call or a put</td><td>Expires worthless if the move doesn’t come in time</td></tr>
+   <tr><td>Buy stock at a lower price</td><td>Sell a cash-secured put</td><td>You must buy if the stock falls, even far below the strike</td></tr>
+  </tbody></table></div>
+ <div class="note"><strong>The risks.</strong> Buyers can lose the whole premium, and time works against them every day. Sellers keep at most the premium they receive. A seller of uncovered calls has unlimited loss potential, and a seller of puts can lose up to the strike minus the premium. Leverage magnifies gains and losses alike.</div>
+
+ <div class="lab">
+  <h4>Lab: profit and loss at expiration <span>One contract (100 shares)</span></h4>
+  <div class="ctls">
+   <label class="ctl"><span>Position</span><select id="m0p"><option value="lc">Buy a call</option><option value="sc">Sell a call</option><option value="lp">Buy a put</option><option value="sp">Sell a put</option></select></label>
+   <label class="ctl"><span>Strike <b id="o-m0k" data-f="usd">$100</b></span><input type="range" id="m0k" min="80" max="120" value="100"></label>
+   <label class="ctl"><span>Premium per share <b id="o-m0c" data-f="usd">$5</b></span><input type="range" id="m0c" min="1" max="15" value="5"></label>
+   <label class="ctl"><span>Stock price at expiration <b id="o-m0s" data-f="usd">$112</b></span><input type="range" id="m0s" min="60" max="140" value="112"></label>
+  </div>
+  <div class="fig"><svg id="g-m0" role="img" aria-label="Profit and loss at expiration against the stock price"></svg><dl class="ro" id="r-m0"></dl></div>
+ </div>
+ <p>The chart shows only expiration day, so the profit line is made of straight pieces with a corner at the strike. Before expiration an option’s price is a smooth curve, and studying that curve is what calculus is for. Module 1 picks up from there.</p>
+
+ <h3>Check your understanding</h3>
+ <div class="quiz" id="q-m0"></div>
+ <div class="take"><h3>Key points</h3><ul>
+  <li>A call is the right to buy and a put is the right to sell, both at the strike and both before expiration.</li>
+  <li>Buyers pay the premium and risk only that amount. Sellers collect it and take on the obligation.</li>
+  <li>Premium = intrinsic value + time value. One contract covers 100 shares.</li>
+ </ul></div>
+</section>
+
+<!-- ============ M1 ============ -->
+
+<section class="mod" data-id="m1" hidden>
+ <p class="kick">Module 1 · about 20 minutes</p>
+ <h2>The option as a function</h2>
+ <p class="lede">An option’s price is not one number. It is a smooth function of several inputs, and every risk number a desk reports is a derivative of that function.</p>
+ <div class="obj"><h3>You will be able to</h3><ul><li>Write an option’s value as a multivariable function and read a partial derivative as a “what if” question.</li><li>Explain why the payoff is kinked but the value before expiry is smooth.</li><li>Explain why short-dated, at-the-money options carry the most violent risk.</li></ul></div>
+
+ <h3>One price, five inputs</h3>
+ <p>A European option’s value depends on the spot price \(S\), time to expiry \(\tau\), volatility \(\sigma\), the interest rate \(r\), and the strike \(K\), which the contract fixes:</p>
+ <div class="eq">\[ V = V(S,\ \tau,\ \sigma,\ r;\ K) \]</div>
+ <p>A <strong>partial derivative</strong> changes one input and holds the others fixed. \(\partial V/\partial S\) asks how much the option is worth if spot moves and nothing else does. That is exactly the question a risk report answers, one input at a time.</p>
+
+ <h3>The payoff is kinked; the value is smooth</h3>
+ <p>At expiry a call pays \(V_T=\max(S_T-K,\,0)\). Its slope is 0 below the strike and 1 above it, and it has no derivative at \(K\). Before expiry the price averages over every place the stock could finish, and that averaging rounds the corner. <strong>The rounding is curvature, and curvature is gamma.</strong></p>
+ <p>As expiry approaches there is less time to average, so the curve tightens back toward the kink and all of its curvature piles up near the strike. That is why short-dated at-the-money options have the largest gamma and the most pin risk.</p>
+
+ <h3>Time value is the vertical gap</h3>
+ <p>The distance between the curve and the payoff is time value, \(V - \max(S-K,0)\). It is largest at the money, where uncertainty about which side of the kink the stock finishes on is greatest. Time value decays as \(\tau \to 0\), which is theta.</p>
+
+ <div class="lab">
+  <h4>Lab: watch the kink smooth out <span>Strike 100, rate 4%</span></h4>
+  <div class="ctls">
+   <label class="ctl"><span>Implied volatility <b id="o-m1v" data-f="pct">25%</b></span><input type="range" id="m1v" min="5" max="80" value="25"></label>
+   <label class="ctl"><span>Option type</span><select id="m1t"><option value="call">Call</option><option value="put">Put</option></select></label>
+   <p style="font-size:14px;color:var(--mut);margin:0">Raise volatility and the curves lift and spread out: more uncertainty, more averaging, more time value. Switch to the put to see the mirror image.</p>
+  </div>
+  <div class="fig"><svg id="g-m1" class="chart" role="img" aria-label="Option value against spot for four maturities"></svg><dl class="ro" id="r-m1"></dl></div>
+ </div>
+
+ <h3>Check your understanding</h3>
+ <div class="quiz" id="q-m1"></div>
+ <div class="take"><h3>Desk takeaways</h3><ul>
+  <li>Every Greek is a partial derivative of \(V(S,\tau,\sigma,r)\). Learn the function and the Greeks follow.</li>
+  <li>Curvature, and so hedging difficulty, gathers at the strike as expiry approaches.</li>
+  <li>Time value is the price of uncertainty. It is largest at the money and runs out at expiry.</li>
+ </ul></div>
+</section>
+
+<!-- ============ M2 ============ -->
+<section class="mod" data-id="m2" hidden>
+ <p class="kick">Module 2 · about 35 minutes</p>
+ <h2>First derivatives: delta, vega, theta, rho</h2>
+ <p class="lede">First derivatives measure your linear exposure to each input. They are the numbers you hedge, size and set limits against.</p>
+ <div class="obj"><h3>You will be able to</h3><ul><li>Derive delta from the Black–Scholes formula and see why it simplifies so neatly.</li><li>Convert raw Greeks into desk units: per vol point, per calendar day, per 1% in rates.</li><li>Add Greeks up across a portfolio and size a delta hedge.</li></ul></div>
+
+ <h3>The formula you are differentiating</h3>
+ <p>For a European call on a non-dividend stock:</p>
+ <div class="eq">\[ C = S\,N(d_1) - K e^{-r\tau} N(d_2), \qquad d_{1,2} = \frac{\ln(S/K) + \left(r \pm \tfrac12\sigma^2\right)\tau}{\sigma\sqrt{\tau}} \]</div>
+ <p>Here \(N\) is the standard normal CDF and \(n\) its density. One identity does most of the work:</p>
+ <div class="eq">\[ S\,n(d_1) = K e^{-r\tau}\, n(d_2) \]</div>
+ <p>When you differentiate \(C\) with respect to \(S\), the chain rule produces terms from \(\partial d_1/\partial S\) and \(\partial d_2/\partial S\). Those two derivatives are equal, so the identity makes the terms cancel exactly, and what is left is \(\Delta = N(d_1)\). Expect this cancellation every time you differentiate Black–Scholes.</p>
+
+ <h3>The four first-order Greeks</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Greek</th><th>Derivative</th><th>Call formula</th><th>Desk units</th></tr></thead>
+  <tbody>
+   <tr><td>Delta</td><td>\(\partial V/\partial S\)</td><td>\(N(d_1)\)</td><td>Shares per option to hedge</td></tr>
+   <tr><td>Vega</td><td>\(\partial V/\partial \sigma\)</td><td>\(S\,n(d_1)\sqrt{\tau}\)</td><td>÷ 100 for $ per vol point</td></tr>
+   <tr><td>Theta</td><td>\(\partial V/\partial t\)</td><td>\(-\dfrac{S\,n(d_1)\,\sigma}{2\sqrt\tau} - rKe^{-r\tau}N(d_2)\)</td><td>÷ 365 for $ per day</td></tr>
+   <tr><td>Rho</td><td>\(\partial V/\partial r\)</td><td>\(K\tau e^{-r\tau}N(d_2)\)</td><td>÷ 100 for $ per 1% rates</td></tr>
+  </tbody></table></div>
+ <p>Puts follow from put–call parity, \(C - P = S - Ke^{-r\tau}\). Differentiate both sides with respect to \(S\) and you get \(\Delta_P = \Delta_C - 1\). The right-hand side does not depend on \(\sigma\), so <strong>calls and puts with the same strike and expiry have identical vega</strong>.</p>
+
+ <div class="note"><strong>Delta is not a probability.</strong> The risk-neutral probability of finishing in the money is \(N(d_2)\), not \(N(d_1)\). Delta overstates that probability for calls, and the gap widens with \(\sigma\sqrt\tau\). Delta is fine as a rough guide but should not be read as an exact probability.</div>
+
+ <h3>Greeks add up</h3>
+ <p>Differentiation is linear, so a portfolio’s Greek is the sum of quantity × multiplier × Greek across positions. Long 10 calls with \(\Delta=0.40\) and a 100-share multiplier is +400 share-equivalents, and you hedge it by shorting 400 shares. Dollar delta, \(\Delta \cdot S \cdot\) quantity \(\cdot\) multiplier, puts positions on different underlyings into the same units.</p>
+
+ <div class="lab">
+  <h4>Lab: delta is the tangent line <span>Strike 100, rate 4%</span></h4>
+  <div class="ctls">
+   <label class="ctl"><span>Spot <b id="o-m2s" data-f="usd">$100</b></span><input type="range" id="m2s" min="60" max="140" value="100"></label>
+   <label class="ctl"><span>Days to expiry <b id="o-m2d" data-f="d">90 days</b></span><input type="range" id="m2d" min="1" max="730" value="90"></label>
+   <label class="ctl"><span>Implied volatility <b id="o-m2v" data-f="pct">25%</b></span><input type="range" id="m2v" min="5" max="80" value="25"></label>
+   <label class="ctl"><span>Option type</span><select id="m2t"><option value="call">Call</option><option value="put">Put</option></select></label>
+  </div>
+  <div class="fig"><svg id="g-m2" role="img" aria-label="Option value curve with tangent line at current spot"></svg><dl class="ro" id="r-m2"></dl></div>
+ </div>
+ <p>The last readout checks the analytic delta against a central finite difference, \(\big[V(S+h)-V(S-h)\big]/2h\) with \(h=0.01\). The two agree to many decimal places. Module 7 explains why the central difference is so accurate.</p>
+
+ <h3>Check your understanding</h3>
+ <div class="quiz" id="q-m2"></div>
+ <div class="take"><h3>Desk takeaways</h3><ul>
+  <li>Quote vega per vol point, theta per day and rho per 1%. Raw derivatives are per 1.00 unit.</li>
+  <li>Vega peaks at the money and scales with \(\sqrt\tau\), so long-dated options carry more vega per contract.</li>
+  <li>The tangent line is only accurate for small moves. Away from it, the error is gamma, which is the next module.</li>
+ </ul></div>
+</section>
+
+<!-- ============ M3 ============ -->
+<section class="mod" data-id="m3" hidden>
+ <p class="kick">Module 3 · about 30 minutes</p>
+ <h2>Second derivatives: gamma and convexity</h2>
+ <p class="lede">Delta tells you your exposure now. Gamma tells you how fast that exposure changes as the stock moves. It is the main reason option risk is hard to manage.</p>
+ <div class="obj"><h3>You will be able to</h3><ul><li>Compute gamma and explain why it is the same for calls and puts.</li><li>Explain why at-the-money gamma grows like \(1/\sqrt\tau\) as expiry approaches.</li><li>Use cross-partials (vanna, volga, charm) and know when each one matters.</li></ul></div>
+
+ <h3>Gamma is curvature</h3>
+ <div class="eq">\[ \Gamma = \frac{\partial^2 V}{\partial S^2} = \frac{\partial \Delta}{\partial S} = \frac{n(d_1)}{S\,\sigma\sqrt{\tau}} \]</div>
+ <p>Take put–call parity and differentiate twice. The right-hand side, \(S - Ke^{-r\tau}\), is linear in \(S\), so its second derivative is zero, and <strong>\(\Gamma_C = \Gamma_P\)</strong>. A long option of either type is long convexity: a move of \(dS\) in either direction adds \(\tfrac12\Gamma\,dS^2 \ge 0\) on top of the delta P&amp;L.</p>
+
+ <h3>Why expiry week is dangerous</h3>
+ <p>At the money \(d_1\approx 0\) and \(n(0)\approx 0.399\), so \(\Gamma_{ATM}\approx 0.4/(S\sigma\sqrt\tau)\). Halving time to expiry raises at-the-money gamma by \(\sqrt2\). Out of the money, gamma falls to zero instead. Near expiry, gamma collapses to a spike at the strike, and that spike is pin risk.</p>
+ <p>For sizing, use <strong>dollar gamma</strong>: the extra P&amp;L from a 1% move is \(\tfrac12\Gamma(0.01S)^2\) per share. Multiply by position size to get a figure a risk committee can compare across names.</p>
+
+ <h3>Cross-partials</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Name</th><th>Derivative</th><th>Read it as</th><th>Where it bites</th></tr></thead>
+  <tbody>
+   <tr><td>Vanna</td><td>\(\dfrac{\partial^2 V}{\partial S\,\partial\sigma}=-\dfrac{n(d_1)\,d_2}{\sigma}\)</td><td>Change in delta per change in vol, or in vega per change in spot</td><td>Equity selloffs, where spot falls and vol rises together</td></tr>
+   <tr><td>Volga</td><td>\(\dfrac{\partial^2 V}{\partial\sigma^2}=\nu\dfrac{d_1 d_2}{\sigma}\)</td><td>Convexity in vol</td><td>Wing options, vol-of-vol</td></tr>
+   <tr><td>Charm</td><td>\(\dfrac{\partial \Delta}{\partial t}\)</td><td>Delta drift with no move in spot</td><td>Weekends, hedges held overnight</td></tr>
+  </tbody></table></div>
+ <p>By Schwarz’s theorem, mixed partials of a smooth function commute: \(\partial^2V/\partial S\partial\sigma = \partial^2V/\partial\sigma\partial S\). That means vanna is both “how my delta moves when vol moves” and “how my vega moves when spot moves.” A desk can choose whichever reading makes the hedge easier to see.</p>
+
+ <div class="lab">
+  <h4>Lab: gamma concentrates at the strike <span>Calls, strike 100</span></h4>
+  <div class="ctls">
+   <label class="ctl"><span>Days to expiry <b id="o-m3d" data-f="d">30 days</b></span><input type="range" id="m3d" min="1" max="365" value="30"></label>
+   <label class="ctl"><span>Implied volatility <b id="o-m3v" data-f="pct">25%</b></span><input type="range" id="m3v" min="5" max="80" value="25"></label>
+   <p style="font-size:14px;color:var(--mut);margin:0">Drag days toward 1. The gold delta curve steepens into a step and the gamma curve becomes a spike. The 1-year curves stay fixed for comparison.</p>
+  </div>
+  <div class="fig"><svg id="g-m3a" role="img" aria-label="Delta against spot"></svg><svg id="g-m3b" role="img" aria-label="Gamma against spot"></svg><dl class="ro" id="r-m3"></dl></div>
+ </div>
+
+ <h3>Check your understanding</h3>
+ <div class="quiz" id="q-m3"></div>
+ <div class="take"><h3>Desk takeaways</h3><ul>
+  <li>Long options are long gamma, whether calls or puts. Short options are short gamma and lose on large moves in either direction.</li>
+  <li>Watch at-the-money gamma as expiry approaches. It grows like \(1/\sqrt\tau\), and hedging costs grow with it.</li>
+  <li>In equities, vanna matters most in selloffs: falling spot and rising vol move delta in the same direction.</li>
+ </ul></div>
+</section>
+
+<!-- ============ M4 ============ -->
+<style>
+.attr{margin-top:10px}
+.ar{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:5px 0;font-size:14.5px}
+.ar .tr{position:relative;height:18px;background:linear-gradient(var(--mut),var(--mut)) 50% 0/1px 100% no-repeat}
+.ar .tr i{position:absolute;top:2px;height:14px;border-radius:2px}
+.ar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.ar.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:9px}
+@media(max-width:480px){.ar{grid-template-columns:92px minmax(0,1fr) 78px;font-size:13.5px}}
+</style>
+<section class="mod" data-id="m4" hidden>
+ <p class="kick">Module 4 · about 30 minutes</p>
+ <h2>Taylor expansion and P&amp;L attribution</h2>
+ <p class="lede">A multivariable Taylor expansion turns your Greeks into a P&amp;L forecast before the move and a P&amp;L explanation after it. This is how desks reconcile their books every day.</p>
+ <div class="obj"><h3>You will be able to</h3><ul><li>Write the second-order Taylor expansion of an option’s value in all of its inputs.</li><li>Break a day’s P&amp;L down into delta, gamma, vega, theta and cross terms.</li><li>Read the unexplained residual as a signal.</li></ul></div>
+
+ <h3>The expansion</h3>
+ <p>Expand \(V\) around today’s inputs. Keep second-order terms in \(S\) and \(\sigma\), and first-order terms in time and rates:</p>
+ <div class="eq">\[ dV \approx \underbrace{\Delta\,dS}_{\text{delta}} + \underbrace{\tfrac12\Gamma\,dS^2}_{\text{gamma}} + \underbrace{\nu\,d\sigma}_{\text{vega}} + \underbrace{\Theta\,dt}_{\text{theta}} + \underbrace{\text{vanna}\cdot dS\,d\sigma + \tfrac12\,\text{volga}\cdot d\sigma^2}_{\text{cross terms}} + \rho\,dr \]</div>
+ <p>Each term is a Greek times the change in its input. The Greeks are measured at the start of the period, so this is a <em>local</em> approximation, and its accuracy falls with the size of the move.</p>
+
+ <h3>Reading the residual</h3>
+ <p>Unexplained P&amp;L is actual P&amp;L minus the sum of the terms. A small residual means your risk report describes your book well. A large one usually means one of four things:</p>
+ <ul>
+  <li><strong>A big move.</strong> Third-order terms such as speed (\(\partial^3V/\partial S^3\)) become material, usually after gaps and earnings.</li>
+  <li><strong>The wrong vol dynamics.</strong> Repricing at a sticky-strike vol when the surface moved sticky-delta, or the reverse.</li>
+  <li><strong>Missing inputs.</strong> Dividends, borrow costs or skew changes the expansion does not include.</li>
+  <li><strong>Data errors.</strong> Stale marks or wrong position quantities.</li>
+ </ul>
+ <p>A common desk control flags any day where the unexplained amount exceeds a set share of the total, and someone has to investigate.</p>
+
+ <div class="lab">
+  <h4>Lab: explain a day’s P&amp;L <span>10 contracts, spot 100, strike 100</span></h4>
+  <div class="ctls">
+   <label class="ctl"><span>Position</span><select id="m4p"><option value="lc">Long calls</option><option value="sc">Short calls</option><option value="lp">Long puts</option><option value="sp">Short puts</option></select></label>
+   <label class="ctl"><span>Days to expiry <b id="o-m4d" data-f="d">45 days</b></span><input type="range" id="m4d" min="5" max="365" value="45"></label>
+   <label class="ctl"><span>Starting vol <b id="o-m4v" data-f="pct">25%</b></span><input type="range" id="m4v" min="10" max="70" value="25"></label>
+   <label class="ctl"><span>Spot move <b id="o-m4s" data-f="spct">−4%</b></span><input type="range" id="m4s" min="-20" max="20" value="-4"></label>
+   <label class="ctl"><span>Vol change <b id="o-m4x" data-f="vp">+3 vol pts</b></span><input type="range" id="m4x" min="-15" max="15" value="3"></label>
+   <label class="ctl"><span>Days elapsed <b id="o-m4e" data-f="d">1 days</b></span><input type="range" id="m4e" min="0" max="30" value="1"></label>
+  </div>
+  <div class="fig"><div class="attr" id="g-m4"></div><dl class="ro" id="r-m4"></dl></div>
+ </div>
+ <p>Try a 15% gap: the residual grows because the third-order terms are no longer small. Then set the spot move to −1% and the vol change to +1. The expansion explains almost all of the P&amp;L.</p>
+
+ <h3>Check your understanding</h3>
+ <div class="quiz" id="q-m4"></div>
+ <div class="take"><h3>Desk takeaways</h3><ul>
+  <li>Run the attribution every day. Over time the residual tells you more about your models than any individual Greek does.</li>
+  <li>Gamma P&amp;L scales with the <em>square</em> of the move. A 3σ day earns or costs nine times a 1σ day.</li>
+  <li>For equity books, the vanna term \(dS\,d\sigma\) is reliably negative for short-put positions in selloffs.</li>
+ </ul></div>
+</section>
+
+<!-- ============ M5 ============ -->
+<section class="mod" data-id="m5" hidden>
+ <p class="kick">Module 5 · about 40 minutes</p>
+ <h2>Itô’s lemma: why \(dS^2\) doesn’t vanish</h2>
+ <p class="lede">In ordinary calculus, second-order terms disappear as the step shrinks. With random prices one of them survives, and it is the gamma P&amp;L.</p>
+ <div class="obj"><h3>You will be able to</h3><ul><li>Explain why \((dW)^2 = dt\) and what that does to the chain rule.</li><li>Apply Itô’s lemma to an option and to \(\ln S\).</li><li>Connect volatility drag to quadratic variation.</li></ul></div>
+
+ <h3>The model for the stock</h3>
+ <p>Geometric Brownian motion has a drift \(\mu\) and a random shock scaled by \(\sigma\):</p>
+ <div class="eq">\[ dS = \mu S\,dt + \sigma S\,dW, \qquad dW \sim \mathcal N(0,\ dt) \]</div>
+ <p>The shock \(dW\) has standard deviation \(\sqrt{dt}\), not \(dt\). Its <em>square</em> therefore has expected value \(dt\), which is first order in time. Add up many small squared shocks and the randomness averages out: \(\sum (dW)^2 \to T\) exactly. That is why the rule is written \((dW)^2 = dt\). Cubes and higher powers are of order \(dt^{3/2}\) and do vanish.</p>
+
+ <h3>Itô’s lemma</h3>
+ <p>Expand \(V(S,t)\) to second order and keep every term of order \(dt\):</p>
+ <div class="eq">\[ dV = \left( \frac{\partial V}{\partial t} + \mu S\frac{\partial V}{\partial S} + \tfrac12\sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} \right)dt + \sigma S\,\frac{\partial V}{\partial S}\,dW \]</div>
+ <p>The ordinary chain rule would leave out \(\tfrac12\sigma^2S^2\Gamma\,dt\). That term is the gamma P&amp;L from module 4, \(\tfrac12\Gamma\,dS^2\), with \(dS^2\) replaced by its expected value \(\sigma^2S^2dt\). Itô’s lemma says gamma P&amp;L is part of the drift of every option.</p>
+
+ <h3>Application: volatility drag</h3>
+ <p>Take \(V=\ln S\). Then \(\partial V/\partial S = 1/S\) and \(\partial^2V/\partial S^2=-1/S^2\), so:</p>
+ <div class="eq">\[ d(\ln S) = \left(\mu - \tfrac12\sigma^2\right)dt + \sigma\,dW \]</div>
+ <p>The median compound growth rate is \(\mu - \tfrac12\sigma^2\), below the mean return \(\mu\). A stock with 10% expected return and 30% volatility compounds at a median of about 5.5%. The same term explains why leveraged ETFs decay and why a portfolio’s geometric return trails its arithmetic return. For an advisor this is the most useful result in the course outside options.</p>
+
+ <div class="lab">
+  <h4>Lab: squared returns don’t average away <span>1-year path, drift 8%</span></h4>
+  <div class="ctls">
+   <label class="ctl"><span>Time steps <b id="o-m5n" data-f="pow">1,000</b></span><input type="range" id="m5n" min="1" max="4" step="0.25" value="3"></label>
+   <label class="ctl"><span>Volatility <b id="o-m5v" data-f="pct">30%</b></span><input type="range" id="m5v" min="5" max="80" value="30"></label>
+   <button class="btn" id="m5r" type="button">New random path</button>
+   <p style="font-size:14px;color:var(--mut);margin:0">As the steps increase, the sum of squared returns settles on \(\sigma^2T\) on every path. The sum of absolute cubes goes to zero. Only second order survives.</p>
+  </div>
+  <div class="fig"><svg id="g-m5a" role="img" aria-label="Simulated stock price path"></svg><svg id="g-m5b" role="img" aria-label="Running sum of squared log returns against sigma squared t"></svg><dl class="ro" id="r-m5"></dl></div>
+ </div>
+
+ <h3>Check your understanding</h3>
+ <div class="quiz" id="q-m5"></div>
+ <div class="take"><h3>Desk takeaways</h3><ul>
+  <li>Realized variance is a sum of squared returns. It is what a long-gamma position collects.</li>
+  <li>The ½σ²S²Γ term in Itô’s lemma is gamma P&amp;L in expectation. Module 6 sets it against theta.</li>
+  <li>Volatility drag, \(\tfrac12\sigma^2\), is real money: it is why diversification raises compound returns.</li>
+ </ul></div>
+</section>
+
+<!-- ============ M6 ============ -->
+<section class="mod" data-id="m6" hidden>
+ <p class="kick">Module 6 · about 45 minutes</p>
+ <h2>The Black–Scholes PDE and gamma scalping</h2>
+ <p class="lede">Hedge away the random term and what remains is a single equation linking theta and gamma. It shows that buying options is a bet on realized volatility against implied.</p>
+ <div class="obj"><h3>You will be able to</h3><ul><li>Derive the Black–Scholes PDE from a delta-hedged portfolio.</li><li>Show that theta is the price of gamma and work out the break-even daily move.</li><li>Predict when a delta-hedged option makes or loses money, and why the result depends on the path.</li></ul></div>
+
+ <h3>Derivation in four lines</h3>
+ <p>Hold one option and short \(\Delta\) shares: \(\Pi = V - \Delta S\). By Itô’s lemma:</p>
+ <div class="eq">\[ d\Pi = \left(\Theta + \tfrac12\sigma^2S^2\Gamma\right)dt + \left(\frac{\partial V}{\partial S} - \Delta\right)dS \]</div>
+ <p>Choose \(\Delta = \partial V/\partial S\) and the \(dS\) term disappears. The portfolio has no risk, so it must earn the risk-free rate, \(d\Pi = r\Pi\,dt\):</p>
+ <div class="eq">\[ \Theta + \tfrac12\sigma^2 S^2\,\Gamma + rS\Delta - rV = 0 \]</div>
+ <p>The drift \(\mu\) has dropped out, so the option price does not depend on the stock’s expected return. With \(r\approx0\), the equation reduces to the central identity of options trading:</p>
+ <div class="eq">\[ \Theta \approx -\tfrac12\,\sigma^2 S^2\,\Gamma \]</div>
+
+ <h3>Theta pays for gamma</h3>
+ <p>Over one hedging interval, a delta-hedged long option earns its gamma P&amp;L on the actual move and pays theta priced at implied vol \(\sigma_i\):</p>
+ <div class="eq">\[ d\Pi \approx \tfrac12\,\Gamma S^2\left[\left(\frac{dS}{S}\right)^2 - \sigma_i^2\,dt\right] \]</div>
+ <p>You break even when the stock moves about \(\sigma_i\sqrt{dt}\) in a day, roughly \(\sigma_i/16\) with 256 trading days a year. With implied vol at 32%, you need about 2% a day. Add this up over the option’s life:</p>
+ <div class="eq">\[ \Pi_T \approx \tfrac12\sum_t \Gamma_t S_t^2\left(\sigma_{r}^2 - \sigma_i^2\right)\Delta t \]</div>
+ <p>The P&amp;L is <strong>gamma-weighted</strong> realized variance minus implied variance. Moves when gamma is high (near the strike, late in the option’s life) are worth more than the same moves when gamma is low. Two paths with the same realized vol can therefore produce very different P&amp;L.</p>
+ <div class="note">Which vol you hedge with matters. Hedging at <em>realized</em> vol locks in a total of \(V(\sigma_r)-V(\sigma_i)\), but the daily P&amp;L is noisy. Hedging at <em>implied</em> vol, as most desks do, gives smoother daily P&amp;L, but the total depends on the path. The lab hedges at implied.</div>
+
+ <div class="lab">
+  <h4>Lab: delta-hedged long call, 400 paths <span>ATM, rate 0, one contract</span></h4>
+  <div class="ctls">
+   <label class="ctl"><span>Implied vol paid <b id="o-m6i" data-f="pct">25%</b></span><input type="range" id="m6i" min="10" max="60" value="25"></label>
+   <label class="ctl"><span>Realized vol <b id="o-m6r" data-f="pct">30%</b></span><input type="range" id="m6r" min="5" max="80" value="30"></label>
+   <label class="ctl"><span>Days to expiry <b id="o-m6d" data-f="d">30 days</b></span><input type="range" id="m6d" min="10" max="90" value="30"></label>
+   <label class="ctl"><span>Rehedge every</span><select id="m6h"><option value="1">1 day</option><option value="2">2 days</option><option value="5">5 days</option></select></label>
+  </div>
+  <div class="fig"><svg id="g-m6" role="img" aria-label="Histogram of delta-hedged P&amp;L across simulated paths"></svg><dl class="ro" id="r-m6"></dl></div>
+ </div>
+ <p>Set realized equal to implied: the average P&amp;L goes to about zero, but the spread does not. That spread is discrete hedging and gamma-weighting. Hedge less often and it widens. Raise realized above implied and the whole distribution moves right.</p>
+
+ <h3>Check your understanding</h3>
+ <div class="quiz" id="q-m6"></div>
+ <div class="take"><h3>Desk takeaways</h3><ul>
+  <li>Long options, delta-hedged, profit when realized vol beats implied. Short options profit when it doesn’t.</li>
+  <li>Break-even daily move is about \(\sigma_i/16\). Compare it with the stock’s typical day before you buy gamma.</li>
+  <li>Expect variance in outcomes even when your vol forecast is right. Size positions for the spread of the distribution, not just its average.</li>
+ </ul></div>
+</section>
+
+<!-- ============ M7 ============ -->
+<section class="mod" data-id="m7" hidden>
+ <p class="kick">Module 7 · about 30 minutes</p>
+ <h2>Numerical methods: Newton–Raphson and finite differences</h2>
+ <p class="lede">Markets quote prices, but traders think in implied vol. Getting from one to the other, and computing Greeks where no formula exists, uses calculus as an algorithm.</p>
+ <div class="obj"><h3>You will be able to</h3><ul><li>Solve for implied volatility with Newton–Raphson, using vega as the derivative.</li><li>Recognize when Newton fails and protect against it.</li><li>Choose a bump size for finite-difference Greeks.</li></ul></div>
+
+ <h3>Implied vol is a root-finding problem</h3>
+ <p>Black–Scholes cannot be inverted in closed form. To find the implied vol for a market price \(P\), solve \(f(\sigma)=BS(\sigma)-P=0\). Newton’s method follows the tangent line to zero:</p>
+ <div class="eq">\[ \sigma_{n+1} = \sigma_n - \frac{BS(\sigma_n) - P}{\nu(\sigma_n)} \]</div>
+ <p>Vega is the derivative, and because it is smooth and positive Newton converges <em>quadratically</em>: the number of correct digits roughly doubles each step. A good starting guess near the money is the Brenner–Subrahmanyam approximation, \(\sigma_0 \approx \sqrt{2\pi/\tau}\;P/S\).</p>
+ <p><strong>Where it fails.</strong> Deep out of the money or close to expiry, vega is close to zero, so the Newton step \(f/\nu\) shoots far past the answer. A production solver keeps a bracket \([\sigma_{lo},\sigma_{hi}]\) and falls back to bisection whenever a Newton step would leave it. Check the no-arbitrage bounds first: a price below intrinsic value or above \(S\) has no implied vol.</p>
+
+ <h3>Finite-difference Greeks</h3>
+ <p>For American options, exotics and Monte Carlo books there is no closed-form Greek, so you bump the input and reprice:</p>
+ <div class="eq">\[ \Delta \approx \frac{V(S+h)-V(S)}{h}\ \ \text{error } O(h), \qquad \Delta \approx \frac{V(S+h)-V(S-h)}{2h}\ \ \text{error } O(h^2) \]</div>
+ <p>Use the central difference. Its first-order errors cancel, which is a Taylor-series argument again. But \(h\) cannot be made arbitrarily small: below about \(10^{-6}\) relative to \(S\), floating-point rounding dominates and the error grows again. For Monte Carlo, use the <em>same</em> random numbers for the bumped and base runs, or the noise will swamp the Greek.</p>
+
+ <div class="lab">
+  <h4>Lab: solve for implied vol <span>Rate 4%</span></h4>
+  <div class="ctls">
+   <label class="ctl"><span>Market price ($)</span><input type="number" id="m7p" value="1.80" step="0.05" min="0.01" inputmode="decimal"></label>
+   <label class="ctl"><span>Spot ($)</span><input type="number" id="m7s" value="100" step="1" min="1" inputmode="decimal"></label>
+   <label class="ctl"><span>Strike ($)</span><input type="number" id="m7k" value="105" step="1" min="1" inputmode="decimal"></label>
+   <label class="ctl"><span>Days to expiry <b id="o-m7t" data-f="d">30 days</b></span><input type="range" id="m7t" min="1" max="365" value="30"></label>
+   <label class="ctl"><span>Option type</span><select id="m7y"><option value="call">Call</option><option value="put">Put</option></select></label>
+  </div>
+  <div class="fig"><div id="g-m7"></div></div>
+ </div>
+ <p>Try a $0.02 call at strike 140 with 7 days left. At the starting guess vega is almost zero, so a Newton step would shoot far off. The solver bisects first, then Newton finishes from a better starting point.</p>
+
+ <h3>Check your understanding</h3>
+ <div class="quiz" id="q-m7"></div>
+ <div class="take"><h3>Desk takeaways</h3><ul>
+  <li>Implied vol is the inverse of a pricing function. Newton with a bisection fallback is the industry standard.</li>
+  <li>Use central differences with a relative bump of about \(10^{-4}\) to \(10^{-2}\) for well-behaved prices.</li>
+  <li>An implied vol is only as good as the price you feed in. Use mid-market quotes and check the bid–ask spread first.</li>
+ </ul></div>
+</section>
+
+<!-- ============ M8 ============ -->
+<section class="mod" data-id="m8" hidden>
+ <p class="kick">Module 8 · about 35 minutes</p>
+ <h2>Reading the market’s distribution</h2>
+ <p class="lede">Differentiate call prices twice with respect to strike and you get the probability distribution the market is pricing. No model is needed, only option prices across strikes.</p>
+ <div class="obj"><h3>You will be able to</h3><ul><li>Derive the Breeden–Litzenberger result.</li><li>Recover a risk-neutral density from a volatility smile and compare its tails with a lognormal.</li><li>Use butterfly prices to detect arbitrage.</li></ul></div>
+
+ <h3>Differentiate in strike, not spot</h3>
+ <p>A call is a discounted expectation of its payoff under the risk-neutral density \(q\):</p>
+ <div class="eq">\[ C(K) = e^{-r\tau}\int_K^\infty (x-K)\,q(x)\,dx \]</div>
+ <p>Differentiate once with Leibniz’s rule (the boundary term is zero because the payoff is zero at \(x=K\)):</p>
+ <div class="eq">\[ \frac{\partial C}{\partial K} = -e^{-r\tau}\,\mathbb Q(S_T > K) \]</div>
+ <p>This is the price of a digital option. Differentiate again:</p>
+ <div class="eq">\[ \frac{\partial^2 C}{\partial K^2} = e^{-r\tau}\,q(K) \]</div>
+ <p>In practice, take a second difference across neighboring strikes. That is a butterfly spread:</p>
+ <div class="eq">\[ q(K) \approx e^{r\tau}\,\frac{C(K-h) - 2C(K) + C(K+h)}{h^2} \]</div>
+ <p>A long butterfly can never pay out a negative amount, so its price must be non-negative. If the second difference turns negative, the smile allows <strong>butterfly arbitrage</strong>, which usually means a bad quote or a badly fitted surface.</p>
+
+ <h3>Why it matters</h3>
+ <ul>
+  <li><strong>Tail pricing.</strong> A steep put skew means the market is pricing a fatter left tail than a lognormal would. You can now put a number on how much fatter.</li>
+  <li><strong>Comparing with your own forecast.</strong> Set the market’s density against your own forecast distribution, from a quantitative model for example. Where your model puts more probability than the market, those strikes are cheap.</li>
+  <li><strong>Pricing digitals and payoff structures</strong> consistently with the listed market.</li>
+ </ul>
+
+ <div class="lab">
+  <h4>Lab: from smile to density <span>Spot 100, rate 4%</span></h4>
+  <div class="ctls">
+   <label class="ctl"><span>At-the-money vol <b id="o-m8a" data-f="pct">22%</b></span><input type="range" id="m8a" min="10" max="60" value="22"></label>
+   <label class="ctl"><span>Skew <b id="o-m8s" data-f="h">−0.35</b></span><input type="range" id="m8s" min="-80" max="20" value="-35"></label>
+   <label class="ctl"><span>Smile curvature <b id="o-m8c" data-f="h">0.40</b></span><input type="range" id="m8c" min="0" max="150" value="40"></label>
+   <label class="ctl"><span>Days to expiry <b id="o-m8t" data-f="d">90 days</b></span><input type="range" id="m8t" min="14" max="365" value="90"></label>
+   <p style="font-size:14px;color:var(--mut);margin:0">Smile: \(\sigma(K)=\sigma_{ATM} + a\,m + b\,m^2\), with \(m=\ln(K/S)\). Equity skew is negative.</p>
+  </div>
+  <div class="fig"><svg id="g-m8a" role="img" aria-label="Risk-neutral density implied by the smile against a lognormal"></svg><svg id="g-m8b" role="img" aria-label="Implied volatility smile across strikes"></svg><dl class="ro" id="r-m8"></dl><p class="warn" id="w-m8"></p></div>
+ </div>
+
+ <h3>Check your understanding</h3>
+ <div class="quiz" id="q-m8"></div>
+ <div class="take"><h3>Desk takeaways</h3><ul>
+  <li>\(\partial C/\partial K\) prices a digital, and \(\partial^2C/\partial K^2\) gives the density. Both come from listed prices without any model.</li>
+  <li>Skew is the market’s way of pricing fat left tails. Read it as a probability before deciding whether puts are expensive.</li>
+  <li>Check any fitted surface for negative butterflies before trading against it.</li>
+ </ul></div>
+</section>
+
+<!-- ============ M9 ============ -->
+<section class="mod" data-id="m9" hidden>
+ <p class="kick">Module 9 · about 40 minutes</p>
+ <h2>Capstone: from calculus to trades</h2>
+ <p class="lede">Every options trade is a view on one or more derivatives of the pricing function. Name the Greek you are trading, size it in dollars, and know the condition that makes it pay.</p>
+ <div class="obj"><h3>You will be able to</h3><ul><li>Match a market view to the Greek that expresses it and a structure that isolates it.</li><li>Calculate the implied move from an at-the-money straddle.</li><li>Build a one-page Greek risk summary for a book.</li></ul></div>
+
+ <h3>The playbook</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Your view</th><th>Greek traded</th><th>Typical structure</th><th>Pays when</th><th>Main risk</th></tr></thead>
+  <tbody>
+   <tr><td>Realized vol will beat implied</td><td>Long Γ, short Θ</td><td>Long straddle, delta-hedged</td><td>Daily moves beat \(\sigma_i/16\)</td><td>Quiet tape, vol crush</td></tr>
+   <tr><td>Implied is rich against realized</td><td>Short Γ, long Θ</td><td>Short strangle hedged, or iron condor</td><td>Moves stay inside break-even</td><td>Gaps: \(-\tfrac12\Gamma dS^2\)</td></tr>
+   <tr><td>Event move is overpriced</td><td>Short ν, short Γ into the event</td><td>Sell front-month straddle, buy back month (calendar)</td><td>Actual move is smaller than the implied move</td><td>Outsized surprise</td></tr>
+   <tr><td>Skew is too steep</td><td>Vanna, the density’s left tail</td><td>Risk reversal (sell put, buy call) or put spread</td><td>The tail you sold doesn’t happen</td><td>Crash, vanna losses</td></tr>
+   <tr><td>Protect a concentrated position</td><td>Short Δ, long Γ at the floor</td><td>Collar</td><td>Large drop below the put strike</td><td>Upside capped above the call strike</td></tr>
+  </tbody></table></div>
+
+ <h3>The implied move</h3>
+ <p>The expected absolute value of a normal variable is \(\sigma\sqrt{2/\pi}\approx0.8\,\sigma\). With \(r\approx 0\), an at-the-money straddle prices the expected absolute move:</p>
+ <div class="eq">\[ \text{Straddle} \approx \sqrt{2/\pi}\;\sigma_i\sqrt{\tau}\,S \approx 0.8\,\sigma_i\sqrt{\tau}\,S \]</div>
+ <p>Before earnings, divide the straddle by spot to get the market’s implied move. Then compare it with the stock’s historical earnings-day moves. If the implied move is consistently larger, event vol is rich.</p>
+
+ <div class="lab">
+  <h4>Lab: implied-move calculator <span>Rate 0</span></h4>
+  <div class="ctls">
+   <label class="ctl"><span>Spot ($)</span><input type="number" id="m9s" value="100" step="1" min="1" inputmode="decimal"></label>
+   <label class="ctl"><span>Implied vol <b id="o-m9v" data-f="pct">40%</b></span><input type="range" id="m9v" min="10" max="150" value="40"></label>
+   <label class="ctl"><span>Days to expiry <b id="o-m9d" data-f="d">7 days</b></span><input type="range" id="m9d" min="1" max="120" value="7"></label>
+   <label class="ctl"><span>Market straddle price ($, optional)</span><input type="number" id="m9m" value="" step="0.05" min="0" inputmode="decimal" placeholder="e.g. 5.20"></label>
+  </div>
+  <div class="fig"><dl class="ro" id="r-m9" style="margin-top:0"></dl></div>
+ </div>
+
+ <h3>A one-page risk summary</h3>
+ <p>Report each Greek in dollars, at the book level and for the largest positions, so different names and expiries can be compared directly:</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Line</th><th>Calculation</th><th>Answers</th></tr></thead>
+  <tbody>
+   <tr><td>Dollar delta</td><td>\(\sum q\,m\,\Delta S\)</td><td>Equivalent stock exposure</td></tr>
+   <tr><td>Gamma per 1%</td><td>\(\sum q\,m\,\tfrac12\Gamma(0.01S)^2\)</td><td>Convexity P&amp;L on a 1% move (scales with the square)</td></tr>
+   <tr><td>Vega per vol point</td><td>\(\sum q\,m\,\nu/100\)</td><td>P&amp;L if implied rises 1 point</td></tr>
+   <tr><td>Theta per day</td><td>\(\sum q\,m\,\Theta/365\)</td><td>Cost or income of carry</td></tr>
+   <tr><td>Scenario grid</td><td>Full reprice at spot ±5%/±10%/±20% × vol ±5/±10</td><td>What the Taylor expansion misses</td></tr>
+  </tbody></table></div>
+ <p>Here \(q\) is the number of contracts and \(m\) the multiplier. Set limits on every line. Always run the scenario grid as well, because module 4 showed that the Greeks alone understate risk on large moves.</p>
+
+ <h3>Final check</h3>
+ <div class="quiz" id="q-m9"></div>
+ <div class="take"><h3>Course takeaways</h3><ul>
+  <li>Greeks are partial derivatives. Taylor expansion turns them into P&amp;L, and Itô’s lemma explains why gamma pays.</li>
+  <li>\(\Theta \approx -\tfrac12\sigma^2S^2\Gamma\): every option position is a position on realized vol against implied.</li>
+  <li>The second derivative of price with respect to strike is the market’s probability distribution. Trade against it deliberately.</li>
+ </ul></div>
+</section>
+
+<!-- ============ REFERENCE ============ -->
+<section class="mod" data-id="ref" hidden>
+ <p class="kick">Reference</p>
+ <h2>Formula sheet</h2>
+ <p class="lede">The formulas used in the course: European options, continuous compounding, no dividends. With a dividend yield \(q\), replace \(S\) by \(Se^{-q\tau}\) in the pricing formulas.</p>
+ <h3>Pricing</h3>
+ <div class="eq">\[ d_1=\frac{\ln(S/K)+(r+\tfrac12\sigma^2)\tau}{\sigma\sqrt\tau},\quad d_2=d_1-\sigma\sqrt\tau \]</div>
+ <div class="eq">\[ C=S\,N(d_1)-Ke^{-r\tau}N(d_2),\qquad P=Ke^{-r\tau}N(-d_2)-S\,N(-d_1) \]</div>
+ <div class="eq">\[ C-P=S-Ke^{-r\tau}\quad\text{(put–call parity)} \]</div>
+ <h3>Greeks</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Greek</th><th>Call</th><th>Put</th></tr></thead>
+  <tbody>
+   <tr><td>Delta</td><td>\(N(d_1)\)</td><td>\(N(d_1)-1\)</td></tr>
+   <tr><td>Gamma</td><td colspan="2">\(n(d_1)/(S\sigma\sqrt\tau)\), same for both</td></tr>
+   <tr><td>Vega</td><td colspan="2">\(S\,n(d_1)\sqrt\tau\), same for both</td></tr>
+   <tr><td>Theta</td><td>\(-\frac{Sn(d_1)\sigma}{2\sqrt\tau}-rKe^{-r\tau}N(d_2)\)</td><td>\(-\frac{Sn(d_1)\sigma}{2\sqrt\tau}+rKe^{-r\tau}N(-d_2)\)</td></tr>
+   <tr><td>Rho</td><td>\(K\tau e^{-r\tau}N(d_2)\)</td><td>\(-K\tau e^{-r\tau}N(-d_2)\)</td></tr>
+   <tr><td>Vanna</td><td colspan="2">\(-n(d_1)\,d_2/\sigma\)</td></tr>
+   <tr><td>Volga</td><td colspan="2">\(\nu\,d_1d_2/\sigma\)</td></tr>
+  </tbody></table></div>
+ <h3>Dynamics and identities</h3>
+ <div class="eq">\[ dV\approx\Delta dS+\tfrac12\Gamma dS^2+\nu d\sigma+\Theta dt+\text{vanna}\,dS\,d\sigma+\tfrac12\text{volga}\,d\sigma^2+\rho\,dr \]</div>
+ <div class="eq">\[ dV=\left(\Theta+\mu S\Delta+\tfrac12\sigma^2S^2\Gamma\right)dt+\sigma S\Delta\,dW\quad\text{(Itô)} \]</div>
+ <div class="eq">\[ \Theta+\tfrac12\sigma^2S^2\Gamma+rS\Delta-rV=0\quad\text{(Black–Scholes PDE)} \]</div>
+ <div class="eq">\[ \frac{\partial^2C}{\partial K^2}=e^{-r\tau}q(K)\quad\text{(Breeden–Litzenberger)} \]</div>
+ <div class="eq">\[ \sigma_{n+1}=\sigma_n-\frac{BS(\sigma_n)-P}{\nu(\sigma_n)},\qquad \text{Straddle}_{ATM}\approx0.8\,\sigma\sqrt\tau\,S,\qquad \text{daily break-even}\approx\sigma/16 \]</div>
+ <h3>Unit conventions</h3>
+ <ul><li>Vega ÷ 100 = $ per vol point. Theta ÷ 365 = $ per calendar day. Rho ÷ 100 = $ per 1% rate move.</li><li>Equity options: multiply per-share Greeks by 100 shares per contract.</li></ul>
+</section>
+
+<style>
+.quiz fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 16px 6px;margin:0 0 12px}
+.quiz legend{font-weight:700;padding:0 6px;line-height:1.4}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:6px;cursor:pointer;min-height:44px}
+.opt:hover{background:var(--panel)}
+.opt input{margin-top:5px;accent-color:#B08D57;width:18px;height:18px;flex:none}
+.fb{margin:4px 6px 8px;font-size:15px}.fb.ok{color:var(--pos)}.fb.no{color:var(--neg)}
+.fb span{color:var(--ink)}
+.qs{font-weight:700;margin:8px 0 0}
+</style>
+</main>
+</div>
+
+<style>
+footer{background:#1B2A4A;color:#b9c2d2;padding:26px max(5vw,16px);font-size:13.5px}
+footer div{max-width:1240px;margin:0 auto}
+footer b{color:#d2b27e;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:700}
+footer p{max-width:none;margin:6px 0}
+</style>
+<footer><div>
+ <b>Braintrust Capital®</b>
+ <p>For educational purposes only. This course is not investment advice or a recommendation to buy or sell any security or strategy. Options involve risk and are not suitable for all investors; review the Characteristics and Risks of Standardized Options before trading. Labs use simplified models and simulated data.</p>
+ <p>© Braintrust Capital, LLC · San Antonio, Texas</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- math ---------- */
+const SQ2PI=Math.sqrt(2*Math.PI);
+const n=x=>Math.exp(-x*x/2)/SQ2PI;
+function N(x){const z=Math.abs(x);let c=0;if(z<=37){const e=Math.exp(-z*z/2);if(z<7.07106781186547){let a=3.52624965998911e-2*z+0.700383064443688;a=a*z+6.37396220353165;a=a*z+33.912866078383;a=a*z+112.079291497871;a=a*z+221.213596169931;a=a*z+220.206867912376;let b=8.83883476483184e-2*z+1.75566716318264;b=b*z+16.064177579207;b=b*z+86.7807322029461;b=b*z+296.564248779674;b=b*z+637.333633378831;b=b*z+793.826512519948;b=b*z+440.413735824752;c=e*a/b}else{let b=z+0.65;b=z+4/b;b=z+3/b;b=z+2/b;b=z+1/b;c=e/b/2.506628274631}}return x>0?1-c:c}
+function bs(S,K,T,r,v,put){
+ if(T<=1e-10||v<=0){const p=put?Math.max(K-S,0):Math.max(S-K,0);return{p,d:put?(S<K?-1:0):(S>K?1:0),g:0,ve:0,th:0,rh:0,va:0,vo:0}}
+ const sT=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sT),d2=d1-v*sT,df=Math.exp(-r*T),nd=n(d1);
+ const ve=S*nd*sT;
+ return{
+  p:put?K*df*N(-d2)-S*N(-d1):S*N(d1)-K*df*N(d2),
+  d:put?N(d1)-1:N(d1),g:nd/(S*v*sT),ve,
+  th:-S*nd*v/(2*sT)+(put?r*K*df*N(-d2):-r*K*df*N(d2)),
+  rh:put?-K*T*df*N(-d2):K*T*df*N(d2),
+  va:-nd*d2/v,vo:ve*d1*d2/v,d1,d2}
+}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gauss=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
+const range=(a,b,s)=>{const o=[];for(let x=a;x<=b+1e-9;x+=s)o.push(+x.toFixed(6));return o};
+/* ---------- formatting ---------- */
+const f=(x,d=2)=>(x<0?'−':'')+Math.abs(x).toFixed(d);
+const usd=(x,d=2)=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(x,d=2)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d);
+const ro=(id,pairs)=>{$(id).innerHTML=pairs.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')};
+const css=v=>`var(${v})`;
+/* ---------- chart ---------- */
+function ticks(a,b,k){const s=(b-a)/k,p=10**Math.floor(Math.log10(s)),m=s/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p,t=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+st*1e-9;v+=st)t.push(+v.toFixed(10));return t}
+function plot(svg,o){
+ const W=svg.clientWidth||640,H=svg.clientHeight||300,L=54,R=16,T=26,B=40;
+ if(W<50)return;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const [x0,x1]=o.x,[y0,y1]=o.y,X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+ const fx=o.fx||(v=>v),fy=o.fy||(v=>v);
+ let s=`<defs><clipPath id="${svg.id}k"><rect x="${L}" y="${T-2}" width="${W-L-R}" height="${H-T-B+4}"/></clipPath></defs>`;
+ for(const v of ticks(y0,y1,4))s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="gr"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${fy(v)}</text>`;
+ for(const v of ticks(x0,x1,Math.max(3,Math.min(8,Math.round((W-L-R)/80)))))s+=`<text x="${X(v)}" y="${H-B+18}" text-anchor="middle">${fx(v)}</text>`;
+ s+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" class="ax"/>`;
+ if(o.xl)s+=`<text x="${W-R}" y="${H-4}" text-anchor="end">${o.xl}</text>`;
+ if(o.yl)s+=`<text x="${L-8}" y="13" text-anchor="start" style="font-weight:700">${o.yl}</text>`;
+ s+=`<g clip-path="url(#${svg.id}k)">`;
+ for(const b of o.b||[])s+=`<rect x="${X(b.a)+0.5}" y="${Y(Math.max(b.h,0))}" width="${Math.max(X(b.z)-X(b.a)-1,1)}" height="${Math.abs(Y(b.h)-Y(0))}" fill="${b.c}"/>`;
+ for(const v of o.v||[])s+=`<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${T}" y2="${H-B}" class="vm" ${v.c?`style="stroke:${v.c};stroke-dasharray:none;stroke-width:2"`:''}/>`;
+ for(const z of o.s){const d=z.p.filter(q=>isFinite(q[1])).map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');s+=`<path d="${d}" fill="none" stroke="${z.c}" stroke-width="${z.w||2}" stroke-linejoin="round" ${z.d?`stroke-dasharray="${z.d}"`:''}/>`}
+ for(const q of o.pt||[])s+=`<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="5" fill="${q.c}"/>`;
+ s+='</g>';
+ for(const z of o.s)if(z.l){const q=z.p[Math.min(z.p.length-1,Math.floor(z.p.length*(z.at??0.9)))];let x=X(q[0]),y=Math.max(T+10,Math.min(H-B-6,Y(q[1])+(z.dy??-8)));s+=`<text x="${Math.min(x,W-R)}" y="${y}" text-anchor="${z.a||'end'}" class="lb" style="fill:${z.c}">${z.l}</text>`}
+ for(const v of o.v||[])if(v.l)s+=`<text x="${X(v.x)+4}" y="${T+10}" class="lb" style="fill:${v.c||css('--mut')}">${v.l}</text>`;
+ svg.innerHTML=s;
+}
+/* ---------- labs ---------- */
+const K=100,R4=0.04,val=i=>+$(i).value;
+const LAB={};
+LAB.hero=()=>{
+ const xs=range(55,145,1),gold='#c9a46f';
+ const ser=[[365,'#5e7199','1 yr'],[90,'#8b9cc0','3 mo'],[20,'#c7cfe0','3 wk']].map(([d,c,l],i)=>({p:xs.map(x=>[x,bs(x,K,d/365,R4,0.3).p]),c,w:2,l,at:[0.97,0.97,0.97][i],dy:[-10,6,16][i]}));
+ const g=bs(112,K,90/365,R4,0.3),tan=range(92,132,1).map(x=>[x,g.p+g.d*(x-112)]);
+ plot($('g-hero'),{x:[55,145],y:[0,48],fx:v=>'$'+v,fy:v=>'$'+v,xl:'Stock price',
+  s:[{p:xs.map(x=>[x,Math.max(x-K,0)]),c:'#ffffff',w:2.5,l:'Payoff at expiry',at:0.62,dy:16,a:'start'},...ser,{p:tan,c:gold,w:3,l:'Δ = slope',at:0.12,dy:-10,a:'start'}],
+  pt:[{x:112,y:g.p,c:gold}],v:[{x:100,l:'Strike'}]});
+};
+LAB.m0=()=>{
+ const pos=$('m0p').value,sg=pos[0]==='l'?1:-1,put=pos[1]==='p',k=val('m0k'),c=val('m0c'),S=val('m0s'),xs=range(60,140,1);
+ const pay=x=>put?Math.max(k-x,0):Math.max(x-k,0),pl=x=>sg*(pay(x)-c)*100;
+ const be=put?k-c:k+c,pts=xs.map(x=>[x,pl(x)]),ys=pts.map(q=>q[1]),y0=Math.min(...ys),y1=Math.max(...ys),pad=(y1-y0)*0.08||100;
+ plot($('g-m0'),{x:[60,140],y:[y0-pad,y1+pad],fx:v=>'$'+v,fy:v=>usd(v,0),xl:'Stock price at expiration',yl:'Profit or loss, one contract',
+  s:[{p:[[60,0],[140,0]],c:css('--mut'),w:1},{p:pts,c:css('--gold'),w:3,l:sg>0?'Buyer’s P&L':'Seller’s P&L',at:put?0.05:0.95,a:put?'start':'end',dy:sg>0?-10:16}],
+  pt:[{x:S,y:pl(S),c:pl(S)>=0?css('--pos'):css('--neg')}],v:[{x:k,l:'Strike'},{x:be,c:css('--c2'),l:'Break-even'}]});
+ const iv=pay(S),st=iv>0?'In the money':Math.abs(S-k)<0.5?'At the money':'Out of the money';
+ const inf='Unlimited';
+ const gain=sg>0?(put?usd((k-c)*100,0):inf):usd(c*100,0),loss=sg>0?usd(c*100,0):(put?usd((k-c)*100,0):inf);
+ ro('r-m0',[[sg>0?'Premium paid':'Premium received',usd(c*100,0)],['Break-even',usd(be)],['Maximum gain',gain],['Maximum loss',loss],[`P&amp;L at ${usd(S,0)}`,usd(pl(S),0)],['At that price',`${st} <small>intrinsic ${usd(iv)}</small>`]]);
+};
+LAB.m1=()=>{
+ const v=val('m1v')/100,put=$('m1t').value==='put',xs=range(50,150,1);
+ const M=[[365,css('--mut'),'1 year'],[90,css('--c2'),'3 months'],[30,css('--gold'),'1 month'],[0,css('--ink'),'Expiry']];
+ const ser=M.map(([d,c,l])=>({p:xs.map(x=>[x,bs(x,K,d/365,R4,v,put).p]),c,w:d?2.2:2.6,l,d:d?null:'5 4',at:put?0.06:0.97,a:put?'start':'end'}));
+ ser.forEach((z,i)=>z.dy=[-10,-10,-10,14][i]);
+ const ym=Math.max(...ser.flatMap(z=>z.p.map(q=>q[1])));
+ plot($('g-m1'),{x:[50,150],y:[0,Math.ceil(ym/10)*10],fx:v=>'$'+v,fy:v=>'$'+v,xl:'Spot',yl:'Option value',s:ser,v:[{x:100,l:'Strike'}]});
+ ro('r-m1',M.slice(0,3).map(([d,,l])=>{const p=bs(100,K,d/365,R4,v,put).p;return[`${l}, at the money`,`${usd(p)} <small>all time value</small>`]}));
+};
+LAB.m2=()=>{
+ const S=val('m2s'),T=val('m2d')/365,v=val('m2v')/100,put=$('m2t').value==='put',g=bs(S,K,T,R4,v,put);
+ const xs=range(40,160,1),tan=range(S-22,S+22,1).map(x=>[x,g.p+g.d*(x-S)]);
+ const curve=xs.map(x=>[x,bs(x,K,T,R4,v,put).p]),ym=Math.max(...curve.map(q=>q[1]));
+ plot($('g-m2'),{x:[40,160],y:[0,Math.ceil((ym+2)/10)*10],fx:v=>'$'+v,fy:v=>'$'+v,xl:'Spot',yl:'Option value',
+  s:[{p:xs.map(x=>[x,put?Math.max(K-x,0):Math.max(x-K,0)]),c:css('--mut'),w:1.5,d:'5 4'},{p:curve,c:css('--c2'),w:2.4,l:'Value',at:put?0.05:0.95,a:put?'start':'end'},{p:tan,c:css('--gold'),w:3,l:`Tangent, slope Δ = ${f(g.d,3)}`,at:put?0.95:0.02,a:put?'end':'start',dy:-12}],
+  pt:[{x:S,y:g.p,c:css('--gold')}],v:[{x:100,l:'Strike'}]});
+ const h=0.01,fd=(bs(S+h,K,T,R4,v,put).p-bs(S-h,K,T,R4,v,put).p)/(2*h);
+ ro('r-m2',[['Price',usd(g.p)],['Delta',f(g.d,4)],['Gamma',f(g.g,4)],['Vega per vol pt',usd(g.ve/100,3)],['Theta per day',usd(g.th/365,3)],['Rho per 1%',usd(g.rh/100,3)],['Finite-difference Δ',`${f(fd,4)} <small>error ${Math.abs(fd-g.d).toExponential(0)}</small>`]]);
+};
+LAB.m3=()=>{
+ const D=val('m3d'),v=val('m3v')/100,xs=range(60,140,0.5);
+ const crv=(d,k)=>xs.map(x=>[x,bs(x,K,d/365,R4,v)[k]]);
+ plot($('g-m3a'),{x:[60,140],y:[0,1],fx:v=>'$'+v,fy:v=>v.toFixed(1),xl:'Spot',yl:'Delta (call)',s:[{p:crv(365,'d'),c:css('--mut'),l:'1 year',at:0.08,a:'start',dy:-8},{p:crv(D,'d'),c:css('--gold'),w:3,l:`${D} day${D>1?'s':''}`,at:0.62,a:'start',dy:14}],v:[{x:100}]});
+ const gD=crv(D,'g'),gY=crv(365,'g'),gm=Math.max(...gD.map(q=>q[1]),...gY.map(q=>q[1]));
+ plot($('g-m3b'),{x:[60,140],y:[0,gm*1.12],fx:v=>'$'+v,fy:v=>v.toFixed(gm>0.2?2:3),xl:'Spot',yl:'Gamma',s:[{p:gY,c:css('--mut'),l:'1 year',at:0.1,a:'start'},{p:gD,c:css('--gold'),w:3,l:`${D} day${D>1?'s':''}`,at:0.5,a:'start',dy:-10}],v:[{x:100}]});
+ const a=bs(100,K,D/365,R4,v),y=bs(100,K,1,R4,v),o=bs(100,110,D/365,R4,v);
+ ro('r-m3',[['ATM gamma',f(a.g,4)],['vs 1-year ATM',`${(a.g/y.g).toFixed(1)}×`],['1% move, per contract',`${usd(0.5*a.g*1*100)} <small>gamma P&amp;L</small>`],['Vanna, 110 strike',`${sg(o.va/100,4)} <small>Δ per vol pt</small>`],['Volga, 110 strike',`${sg(o.vo/1e4,4)} <small>vega $ per vol pt</small>`]]);
+};
+LAB.m4=()=>{
+ const pos=$('m4p').value,sgn=pos[0]==='l'?1:-1,put=pos[1]==='p',D=val('m4d'),v=val('m4v')/100,dS=val('m4s'),dv=val('m4x')/100,e=Math.min(val('m4e'),D-1),M=100*10*sgn;
+ const g=bs(100,K,D/365,R4,v,put),g1=bs(100+dS,K,(D-e)/365,R4,Math.max(0.02,v+dv),put);
+ const dvE=Math.max(0.02,v+dv)-v;
+ const t=[['Delta',g.d*dS],['Gamma',0.5*g.g*dS*dS],['Vega',g.ve*dvE],['Theta',g.th*e/365],['Vanna + volga',g.va*dS*dvE+0.5*g.vo*dvE*dvE]].map(([k,x])=>[k,x*M]);
+ const act=(g1.p-g.p)*M,sum=t.reduce((a,b)=>a+b[1],0),res=act-sum;
+ const rows=[...t,['Unexplained',res]],mx=Math.max(...rows.map(r=>Math.abs(r[1])),Math.abs(act),1);
+ const bar=(k,x,cls='')=>`<div class="ar ${cls}"><span>${k}</span><span class="tr"><i style="left:${x<0?50-Math.abs(x)/mx*50:50}%;width:${Math.abs(x)/mx*50}%;background:${x<0?css('--neg'):css('--gold')}"></i></span><span class="v">${usd(x,0)}</span></div>`;
+ $('g-m4').innerHTML=rows.map(([k,x])=>bar(k,x)).join('')+bar('Actual P&amp;L',act,'tot');
+ const ex=act===0?100:100*(1-Math.abs(res)/Math.max(Math.abs(act),1e-9));
+ ro('r-m4',[['Position delta',`${sg(g.d*M,0)} <small>shares</small>`],['Gamma, 1% move',usd(0.5*g.g*M,0)],['Vega per vol pt',usd(g.ve/100*M,0)],['Theta per day',usd(g.th/365*M,0)],['Explained by Greeks',`${Math.max(0,ex).toFixed(1)}%`]]);
+};
+let seed=11;
+LAB.m5=()=>{
+ const Nn=Math.round(10**val('m5n')),v=val('m5v')/100,r=rng(seed),dt=1/Nn,ev=Math.max(1,Math.floor(Nn/400));
+ let S=100,qv=0,cu=0;const path=[[0,100]],q=[[0,0]];
+ for(let i=1;i<=Nn;i++){const x=(0.08-0.5*v*v)*dt+v*Math.sqrt(dt)*gauss(r);S*=Math.exp(x);qv+=x*x;cu+=Math.abs(x)**3;if(i%ev===0||i===Nn){path.push([i/Nn,S]);q.push([i/Nn,qv])}}
+ const lo=Math.min(...path.map(p=>p[1])),hi=Math.max(...path.map(p=>p[1]));
+ plot($('g-m5a'),{x:[0,1],y:[Math.floor(lo/10)*10,Math.ceil(hi/10)*10],fx:v=>v===0?'0':v===1?'1 yr':v.toFixed(1),fy:v=>'$'+v,yl:'Stock price',s:[{p:path,c:css('--c2'),w:1.6}]});
+ const ym=Math.max(qv,v*v)*1.15;
+ plot($('g-m5b'),{x:[0,1],y:[0,ym],fx:v=>v===0?'0':v===1?'1 yr':v.toFixed(1),fy:v=>v.toFixed(ym<0.1?3:2),yl:'Running sum of squared log returns',
+  s:[{p:[[0,0],[1,v*v]],c:css('--mut'),w:2,d:'6 5',l:'σ²t',at:0.99,dy:18},{p:q,c:css('--gold'),w:2.6,l:'Σ r²',at:0.55,a:'start',dy:-10}]});
+ ro('r-m5',[['Σ r² (realized variance)',f(qv,4)],['σ²T (theory)',f(v*v,4)],['Ratio',`${(qv/(v*v)).toFixed(3)}`],['Σ |r|³',cu.toExponential(1)]]);
+};
+LAB.m6=()=>{
+ const si=val('m6i')/100,sr=val('m6r')/100,D=val('m6d'),h=+$('m6h').value,r=rng(7),dt=1/365,P=400,out=[];
+ const V0=bs(100,K,D/365,0,si).p,d0=bs(100,K,D/365,0,si).d;
+ for(let k=0;k<P;k++){let S=100,V=V0,de=d0,pl=0;
+  for(let i=1;i<=D;i++){const S1=S*Math.exp(-0.5*sr*sr*dt+sr*Math.sqrt(dt)*gauss(r)),g=bs(S1,K,(D-i)/365,0,si);pl+=(g.p-V)-de*(S1-S);S=S1;V=g.p;if(i%h===0)de=g.d}
+  out.push(pl*100)}
+ const mean=out.reduce((a,b)=>a+b,0)/P,sd=Math.sqrt(out.reduce((a,b)=>a+(b-mean)**2,0)/(P-1)),win=out.filter(x=>x>0).length/P;
+ const est=(bs(100,K,D/365,0,sr).p-V0)*100;
+ const lo=Math.min(...out),hi=Math.max(...out),nb=28,w=(hi-lo)/nb||1,cnt=Array(nb).fill(0);
+ out.forEach(x=>cnt[Math.min(nb-1,Math.floor((x-lo)/w))]++);
+ const bars=cnt.map((c,i)=>{const a=lo+i*w,z=a+w;return{a,z,h:c,c:(a+z)/2<0?css('--neg'):css('--gold')}});
+ plot($('g-m6'),{x:[lo,hi],y:[0,Math.max(...cnt)*1.15],fx:v=>usd(v,0),fy:v=>v,xl:'P&L per contract',yl:'Paths',s:[],b:bars,v:[{x:0,l:'Break-even'},{x:mean,c:css('--c2'),l:'Mean'}]});
+ ro('r-m6',[['Mean P&amp;L',usd(mean,0)],['Std. deviation',usd(sd,0)],['Paths profitable',`${(win*100).toFixed(0)}%`],['Estimate V(σr) − V(σi)',usd(est,0)],['Premium paid',usd(V0*100,0)],['Break-even move per calendar day',`${(si/Math.sqrt(365)*100).toFixed(2)}%`]]);
+};
+LAB.m7=()=>{
+ const P=val('m7p'),S=val('m7s'),Kk=val('m7k'),T=val('m7t')/365,put=$('m7y').value==='put',r=R4,df=Math.exp(-r*T);
+ const lo=put?Math.max(Kk*df-S,0):Math.max(S-Kk*df,0),hi=put?Kk*df:S,box=$('g-m7');
+ if(!(P>lo&&P<hi&&S>0&&Kk>0)){box.innerHTML=`<p class="warn">No implied vol exists: the price must be above ${usd(lo)} (discounted intrinsic) and below ${usd(hi)}.</p>`;return}
+ let v=Math.min(3,Math.max(0.05,Math.sqrt(2*Math.PI/T)*P/S)),a=1e-4,b=5;const rows=[];
+ for(let i=0;i<30;i++){const g=bs(S,Kk,T,r,v,put),e=g.p-P;const row=[i,v,g.p,e,g.ve,''];rows.push(row);if(Math.abs(e)<1e-10)break;if(e>0)b=Math.min(b,v);else a=Math.max(a,v);let nv=v-e/g.ve;if(!(nv>a&&nv<b)||g.ve<1e-10){nv=(a+b)/2;row[5]='Bisection'}else row[5]='Newton';v=nv}
+ const iv=rows.at(-1)[1],g=bs(S,Kk,T,r,iv,put);
+ const hs=[1,1e-1,1e-2,1e-3,1e-4,1e-6,1e-8,1e-10].map(h=>{const fw=(bs(S+h,Kk,T,r,iv,put).p-g.p)/h,ce=(bs(S+h,Kk,T,r,iv,put).p-bs(S-h,Kk,T,r,iv,put).p)/(2*h);return[h,Math.abs(fw-g.d),Math.abs(ce-g.d)]});
+ box.innerHTML=`<dl class="ro" style="margin-top:0"><div><dt>Implied volatility</dt><dd>${(iv*100).toFixed(3)}%</dd></div><div><dt>Iterations</dt><dd>${rows.length-1}</dd></div><div><dt>Starting guess</dt><dd>${(rows[0][1]*100).toFixed(1)}%</dd></div><div><dt>Vega at solution</dt><dd>${usd(g.ve/100,4)} <small>per pt</small></dd></div></dl>
+ <div class="scroll"><table><thead><tr><th>Step</th><th>σ</th><th>Model price</th><th>Error</th><th>Vega</th><th>Next step</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${(r[1]*100).toFixed(4)}%</td><td>${usd(r[2],6)}</td><td>${r[3].toExponential(2)}</td><td>${r[4].toFixed(4)}</td><td>${r[5]||'Converged'}</td></tr>`).join('')}</tbody></table></div>
+ <p style="font-size:14.5px;margin:16px 0 4px"><strong>Finite-difference delta at the solved vol</strong>, error against analytic Δ = ${f(g.d,6)}</p>
+ <div class="scroll"><table><thead><tr><th>Bump h</th><th>Forward error</th><th>Central error</th></tr></thead><tbody>${hs.map(([h,a,c])=>`<tr><td>${h.toExponential(0)}</td><td>${a.toExponential(1)}</td><td>${c.toExponential(1)}</td></tr>`).join('')}</tbody></table></div>`;
+};
+LAB.m8=()=>{
+ const A=val('m8a')/100,sk=val('m8s')/100,c=val('m8c')/100,T=val('m8t')/365,S=100,h=0.5,er=Math.exp(R4*T);
+ const vol=(k,sm)=>{const m=Math.log(k/S);return sm?Math.max(0.03,A+sk*m+c*m*m):A};
+ const C=(k,sm)=>bs(S,k,T,R4,vol(k,sm)).p;
+ const den=sm=>range(40,180,1).map(k=>[k,er*(C(k-h,sm)-2*C(k,sm)+C(k+h,sm))/(h*h)]);
+ const cdf=(k,sm)=>1+er*(C(k+h,sm)-C(k-h,sm))/(2*h);
+ const ds=den(true),dl=den(false),ym=Math.max(...ds.map(q=>q[1]),...dl.map(q=>q[1])),mn=Math.min(0,...ds.map(q=>q[1]));
+ plot($('g-m8a'),{x:[40,180],y:[mn,ym*1.12],fx:v=>'$'+v,fy:v=>v.toFixed(3),xl:'Price at expiry',yl:'Risk-neutral density',
+  s:[{p:dl,c:css('--mut'),w:2,d:'6 5',l:'Lognormal (flat vol)',at:0.62,a:'start',dy:-6},{p:ds,c:css('--gold'),w:3,l:'Implied by smile',at:0.3,a:'end',dy:-10}],v:[{x:100}]});
+ const ks=range(50,160,1);
+ const vs=ks.map(k=>vol(k,true)*100),vy=[Math.floor(Math.min(...vs,A*100)/5)*5,Math.ceil(Math.max(...vs,A*100)/5)*5+5];
+ plot($('g-m8b'),{x:[50,160],y:vy,fx:v=>'$'+v,fy:v=>v+'%',xl:'Strike',yl:'Implied volatility',s:[{p:ks.map(k=>[k,A*100]),c:css('--mut'),w:1.5,d:'6 5'},{p:ks.map((k,i)=>[k,vs[i]]),c:css('--c2'),w:2.6,l:'Smile',at:0.05,a:'start'}],v:[{x:100}]});
+ const p=(k,sm)=>Math.min(1,Math.max(0,cdf(k,sm)))*100,mass=ds.reduce((a,q)=>a+q[1],0)+cdf(40,true)+(1-cdf(180,true));
+ ro('r-m8',[['P(below $85), smile',`${p(85,true).toFixed(1)}%`],['P(below $85), lognormal',`${p(85,false).toFixed(1)}%`],['P(above $115), smile',`${(100-p(115,true)).toFixed(1)}%`],['P(above $115), lognormal',`${(100-p(115,false)).toFixed(1)}%`],['Total probability',`${(mass*100).toFixed(1)}%`]]);
+ $('w-m8').textContent=mn<-1e-4?'Negative density: this smile allows butterfly arbitrage. Reduce the skew or add curvature.':'';
+};
+LAB.m9=()=>{
+ const S=val('m9s'),v=val('m9v')/100,D=val('m9d'),T=D/365,m=$('m9m').value;
+ if(!(S>0)){ro('r-m9',[['Spot','Enter a price']]);return}
+ const ex=bs(S,S,T,0,v).p+bs(S,S,T,0,v,true).p,ap=Math.sqrt(2/Math.PI)*v*Math.sqrt(T)*S;
+ const out=[['ATM straddle, Black–Scholes',usd(ex)],['0.8 σ√τ S approximation',usd(ap)],['Implied move',`±${(ex/S*100).toFixed(2)}%`],['One-σ range',`${usd(S*(1-v*Math.sqrt(T)))} – ${usd(S*(1+v*Math.sqrt(T)))}`],['Break-even daily move',`${(v/16*100).toFixed(2)}% <small>trading-day</small>`]];
+ const mp=parseFloat(m);
+ if(mp>0)out.push(['Market-implied move',`±${(mp/S*100).toFixed(2)}%`],['Vol implied by straddle',`${(mp/(Math.sqrt(2/Math.PI)*Math.sqrt(T)*S)*100).toFixed(1)}%`]);
+ ro('r-m9',out);
+};
+/* ---------- quizzes ---------- */
+const Q={
+m0:[
+ {q:'Buying a call option gives you:',o:['The obligation to buy the stock at the strike','The right to buy the stock at the strike, until expiration','The right to sell the stock at the strike','A share of the company’s dividends'],a:1,e:'A call is a right, not an obligation, to buy at the strike price on or before expiration.'},
+ {q:'An option is quoted at a premium of $2.50. One contract costs:',o:['$2.50','$25','$250','$2,500'],a:2,e:'US equity options cover 100 shares: $2.50 × 100 = $250.'},
+ {q:'The stock trades at $50. Which put is in the money?',o:['$45 strike','$50 strike','$55 strike','None of these'],a:2,e:'A put is in the money when the strike is above the stock price: selling at $55 beats the $50 market price.'},
+ {q:'You bought one $40-strike put for $3.00. At expiration the stock is $35. Your profit is:',o:['$500','$300','$200','A $300 loss'],a:2,e:'Intrinsic value is $40 − $35 = $5 a share. Subtract the $3 premium to get $2 a share, or $200 per contract.'}],
+m1:[
+ {q:'Why does a call’s payoff have no derivative at the strike?',o:['Its slope jumps from 0 to 1 there','Option prices are discrete','Volatility is zero at the strike','The payoff is negative below the strike'],a:0,e:'max(S − K, 0) has a corner at K: slope 0 on the left and 1 on the right, so no single tangent exists.'},
+ {q:'As time to expiry goes to zero, the option value curve converges to:',o:['A straight line through the strike','The payoff, max(S − K, 0)','Its value at one year','Zero everywhere'],a:1,e:'With no time left, there is no uncertainty to average over, so value equals intrinsic value.'},
+ {q:'Where is time value largest?',o:['Deep in the money','Deep out of the money','At the money','It is equal at every strike'],a:2,e:'At the money, it is least certain which side of the kink the stock finishes on, so uncertainty is worth the most.'}],
+m2:[
+ {q:'For a call struck at spot (S = K) with positive rates, delta is typically:',o:['Exactly 0.50','Slightly above 0.50','Slightly below 0.50','1.00'],a:1,e:'With S = K, d₁ = (r + σ²/2)√τ / σ > 0, so N(d₁) > 0.5.'},
+ {q:'You are long 10 calls with Δ = 0.40 and a 100-share multiplier. To be delta-neutral you:',o:['Short 40 shares','Short 400 shares','Buy 400 shares','Short 4,000 shares'],a:1,e:'10 × 100 × 0.40 = +400 share-equivalents, so short 400 shares.'},
+ {q:'At-the-money vega scales with time to expiry as:',o:['τ','√τ','1/√τ','It does not depend on τ'],a:1,e:'Vega = S·n(d₁)·√τ. At the money, n(d₁) is roughly constant, so vega grows with √τ.'}],
+m3:[
+ {q:'The gamma of a long vanilla call or put is:',o:['Always non-negative','Positive for calls, negative for puts','Always negative','Zero at the money'],a:0,e:'Γ = n(d₁)/(Sσ√τ) ≥ 0, and parity makes it identical for calls and puts.'},
+ {q:'As expiry approaches, the gamma of an at-the-money option:',o:['Falls to zero','Stays constant','Rises sharply, like 1/√τ','Turns negative'],a:2,e:'Γ_ATM ≈ 0.4/(Sσ√τ). Out-of-the-money gamma falls to zero instead.'},
+ {q:'Vanna can be read as:',o:['Only the change in vega over time','The change in delta for a vol move, or in vega for a spot move','The third derivative in spot','The change in rho for a rate move'],a:1,e:'Mixed partials commute (Schwarz), so ∂Δ/∂σ = ∂ν/∂S.'}],
+m4:[
+ {q:'Γ = 0.05 and spot moves $2. The gamma term contributes, per share:',o:['$0.05','$0.10','$0.20','$0.40'],a:1,e:'½ × 0.05 × 2² = $0.10 per share, or $10 per contract.'},
+ {q:'Which day is most likely to produce a large unexplained P&L?',o:['Spot +0.3%, vol unchanged','A 15% overnight gap','A quiet day with one day of theta','Rates move 1 basis point'],a:1,e:'Large moves make third-order and higher terms material, and the second-order expansion no longer captures them.'},
+ {q:'A spot move doubles in size. The gamma P&L:',o:['Doubles','Quadruples','Is unchanged','Halves'],a:1,e:'Gamma P&L is ½Γ dS², so it scales with the square of the move.'}],
+m5:[
+ {q:'Why does the ½σ²S²Γ term survive in Itô’s lemma?',o:['Because volatility is large','Because (dW)² = dt is first order in time','Because the drift is positive','Because options are convex'],a:1,e:'Brownian increments scale like √dt, so their squares are of order dt and do not vanish.'},
+ {q:'A stock has μ = 10% and σ = 30%. Its median compound growth rate is about:',o:['10%','5.5%','1%','14.5%'],a:1,e:'μ − ½σ² = 10% − 4.5% = 5.5%.'},
+ {q:'Over one year, as the number of steps grows, the sum of squared log returns converges to:',o:['Zero','μT','σ²T','It never converges'],a:2,e:'Quadratic variation of σW equals σ²T. Higher powers go to zero.'}],
+m6:[
+ {q:'A delta-hedged long option makes money on average when:',o:['The stock rises','Realized vol is above implied vol','Implied vol is above realized vol','Rates rise'],a:1,e:'P&L ≈ ½ Σ ΓS²(σr² − σi²)Δt, which is positive when realized exceeds implied.'},
+ {q:'With r = 0, the Black–Scholes PDE says theta equals:',o:['½σ²S²Γ','−½σ²S²Γ','−rV','ΔS'],a:1,e:'Θ + ½σ²S²Γ = 0, so time decay is the cost of carrying gamma.'},
+ {q:'Realized vol equals implied, yet hedged P&L varies across paths. The main reason is:',o:['A pricing error','Discrete hedging and gamma-weighting of moves','The drift μ','Rho'],a:1,e:'Moves near the strike late in the option’s life are worth more, and hedging at intervals rather than continuously adds noise.'}],
+m7:[
+ {q:'In Newton–Raphson for implied vol, the derivative in the denominator is:',o:['Delta','Gamma','Vega','Theta'],a:2,e:'f(σ) = BS(σ) − P, so f′(σ) = ∂BS/∂σ = vega.'},
+ {q:'Newton for implied vol is most likely to overshoot when:',o:['The option is at the money','Vega is close to zero, deep out of the money or near expiry','Rates are high','Volatility is 25%'],a:1,e:'The step f/ν becomes very large when ν is close to zero. A bracket with bisection fallback fixes this.'},
+ {q:'Shrinking the bump h below about 1e-8 makes the finite-difference delta:',o:['Exact','Less accurate, because rounding error dominates','Equal to gamma','Converge faster'],a:1,e:'Truncation error falls with h, but floating-point cancellation grows. The table in the lab shows the turning point.'}],
+m8:[
+ {q:'The risk-neutral density at strike K equals:',o:['∂C/∂S','e^{rτ} ∂²C/∂K²','∂C/∂σ','N(d₂)'],a:1,e:'Breeden–Litzenberger: ∂²C/∂K² = e^{−rτ} q(K).'},
+ {q:'A butterfly spread with a negative price means:',o:['High implied volatility','An arbitrage opportunity, usually a bad quote or fit','The density is lognormal','Interest rates are negative'],a:1,e:'A butterfly’s payoff is never negative, so its price cannot be negative either.'},
+ {q:'Compared with a lognormal, a steep negative equity skew implies:',o:['A thinner left tail','A fatter left tail','No change in tails','A fatter right tail only'],a:1,e:'Low strikes priced at higher vol add probability to large declines. Try the skew slider in the lab.'}],
+m9:[
+ {q:'Stock at $100, implied vol 40%, 7 days to expiry. The ATM straddle is worth about:',o:['$0.77','$2.20','$4.40','$8.00'],a:2,e:'0.8 × 0.40 × √(7/365) × 100 ≈ 0.8 × 0.40 × 0.138 × 100 ≈ $4.43.'},
+ {q:'You expect 18% realized vol over the next month and implied is 25%. The trade that matches this view is:',o:['Buy straddles, delta-hedged','Sell options, delta-hedged (short gamma)','Buy deep in-the-money calls','Buy a put spread'],a:1,e:'Implied is rich against your forecast, so sell gamma and collect theta while managing gap risk.'},
+ {q:'Implied vol is 32%. A delta-hedged long option breaks even on a daily move of about:',o:['0.13%','2.0%','5.3%','32%'],a:1,e:'σ/16 with 256 trading days: 32%/16 = 2%.'},
+ {q:'Why run a full-reprice scenario grid in addition to Greeks?',o:['Greeks are too slow to compute','The Taylor expansion misses higher-order effects on large moves','Regulators forbid Greeks','Scenario grids replace theta'],a:1,e:'Greeks are local. Module 4’s residual grows with the size of the move.'}]
+};
+const KEY='btc-calc-options-v1';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+const MODS=['m0','m1','m2','m3','m4','m5','m6','m7','m8','m9'];
+const TITLES={m0:'What options are',m1:'The option as a function',m2:'First derivatives: delta, vega, theta, rho',m3:'Second derivatives: gamma and convexity',m4:'Taylor expansion and P&amp;L attribution',m5:'Itô’s lemma',m6:'The Black–Scholes PDE and gamma scalping',m7:'Numerical methods',m8:'Reading the market’s distribution',m9:'Capstone: from calculus to trades'};
+const MIN={m0:25,m1:20,m2:35,m3:30,m4:30,m5:40,m6:45,m7:30,m8:35,m9:40};
+function progress(){
+ const k=MODS.filter(m=>done[m]).length;
+ $('pbar').style.width=(k/MODS.length*100)+'%';$('ptxt').textContent=`${k} of ${MODS.length} modules complete`;
+ document.querySelectorAll('#nav a').forEach(a=>{const s=a.querySelector('.st');if(s)s.textContent=done[a.dataset.id]?'✓':''});
+ $('cards').innerHTML=MODS.map((m,i)=>`<a class="card" href="#${m}"><span class="cn">${i}</span><b>${TITLES[m]}</b><span>${MIN[m]} min · ${done[m]?'<span class="ok">Complete</span>':'Lesson, lab and check'}</span></a>`).join('');
+}
+function renderQuiz(id){
+ const box=$('q-'+id);
+ box.innerHTML=Q[id].map((q,i)=>`<fieldset><legend>${i+1}. ${q.q}</legend>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="${id}-${i}" id="${id}-${i}-${j}" value="${j}"><span>${o}</span></label>`).join('')}<p class="fb" id="fb-${id}-${i}" aria-live="polite"></p></fieldset>`).join('')+`<button class="btn" type="button" data-check="${id}">Check answers</button><p class="qs" id="qs-${id}" aria-live="polite"></p>`;
+}
+function check(id){
+ let ok=0;
+ Q[id].forEach((q,i)=>{const s=document.querySelector(`input[name="${id}-${i}"]:checked`),fb=$(`fb-${id}-${i}`);
+  if(!s){fb.className='fb no';fb.textContent='Choose an answer.';return}
+  const r=+s.value===q.a;if(r)ok++;fb.className='fb '+(r?'ok':'no');fb.innerHTML=`${r?'Correct.':'Not quite.'} <span>${q.e}</span>`});
+ const all=ok===Q[id].length;
+ $('qs-'+id).textContent=all?'All correct. Module complete.':`${ok} of ${Q[id].length} correct. Review the explanations and try again.`;
+ if(all){done[id]=true;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}progress()}
+}
+/* ---------- routing ---------- */
+const IDS=['overview',...MODS,'ref'];let cur='overview';
+document.querySelectorAll('.mod').forEach((s,i,all)=>{
+ const id=s.dataset.id,k=IDS.indexOf(id);if(id==='overview')return;
+ const p=IDS[k-1],nx=IDS[k+1],lab=x=>x==='overview'?'Overview':x==='ref'?'Formula sheet':`Module ${x.slice(1)}`;
+ const nav=document.createElement('nav');nav.className='pn';
+ nav.innerHTML=`<a href="#${p}">← ${lab(p)}</a>${nx?`<a class="nx" href="#${nx}">${lab(nx)} →</a>`:''}`;s.appendChild(nav);
+});
+function draw(){try{if(cur==='overview')LAB.hero();else LAB[cur]?.()}catch(e){console.error(e)}}
+function go(scroll){
+ let id=location.hash.slice(1);if(!IDS.includes(id))id='overview';cur=id;
+ document.body.dataset.v=id;
+ document.querySelectorAll('.mod').forEach(s=>s.hidden=s.dataset.id!==id);
+ document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.id===id){a.setAttribute('aria-current','page');a.scrollIntoView?.({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
+ draw();
+ if(scroll)window.scrollTo({top:0});
+}
+/* ---------- events ---------- */
+const fmt={pct:v=>v+'%',d:v=>v+(+v===1?' day':' days'),usd:v=>'$'+v,spct:v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+'%',vp:v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+' vol pts',pow:v=>Math.round(10**v).toLocaleString('en-US'),h:v=>(v<0?'−':'')+(Math.abs(v)/100).toFixed(2)};
+const out=e=>{const o=$('o-'+e.id);if(o&&fmt[o.dataset.f])o.textContent=fmt[o.dataset.f](e.value)};
+document.querySelectorAll('input[type=range]').forEach(out);
+document.addEventListener('input',e=>{if(e.target.type==='range')out(e.target);if(e.target.closest('.lab'))draw()});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')draw()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-check]');if(b)check(b.dataset.check)});
+$('m5r').addEventListener('click',()=>{seed++;draw()});
+addEventListener('hashchange',()=>go(true));
+const ro2=new ResizeObserver(()=>draw());ro2.observe($('main'));ro2.observe($('g-hero'));
+MODS.forEach(renderQuiz);progress();go(false);
+try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}
+}
+</script>
+
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
